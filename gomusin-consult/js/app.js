@@ -1242,9 +1242,9 @@
     h += hint('① 회사 → ② 인터넷 속도 → ③ TV를 고르면 오른쪽에 매달 요금이 나와요. 휴대폰과 묶으면 <b>결합 할인</b>이 빠져요.');
     h += '<div class="wired-cols"><section class="card"><div class="card-h"><span class="badge a">1</span><h2>상품 고르기</h2></div><div class="rows">';
     if (x.pr) {
-      h += row('인터넷 상품', '<div class="seg sm wprod">' + w.products.map(function (P) { return '<button data-w="prod" data-v="' + P.id + '" class="' + (x.pr.P.id === P.id ? 'on' : '') + '">' + esc(P.name) + '</button>'; }).join('') + '</div>');
+      h += '<div class="wbar"><div class="wbar-k">인터넷 상품</div><div class="wtabs">' + w.products.map(function (P) { return '<button data-w="prod" data-v="' + P.id + '" class="' + (x.pr.P.id === P.id ? 'on' : '') + '">' + esc(P.name) + '</button>'; }).join('') + '</div></div>';
       h += '<div class="cnote l wp-note">※ ' + esc(x.pr.P.note || '') + '</div>';
-      h += row('인터넷 속도', '<div class="seg sm">' + x.pr.P.items.map(function (it) { return '<button data-w="sp" data-v="' + esc(it.sp) + '" class="' + (x.pr.it.sp === it.sp ? 'on' : '') + '">' + esc(it.sp) + '</button>'; }).join('') + '</div>', '', '<small>' + esc(x.pr.it.name) + '</small>');
+      h += '<div class="wbar"><div class="wbar-k">인터넷 속도 <small>' + esc(x.pr.it.name) + '</small></div><div class="wtabs sp">' + x.pr.P.items.map(function (it) { return '<button data-w="sp" data-v="' + esc(it.sp) + '" class="' + (x.pr.it.sp === it.sp ? 'on' : '') + '">' + esc(it.sp) + '<small>' + num(it.fee) + '원</small></button>'; }).join('') + '</div></div>';
     } else h += row('인터넷 속도', '<div class="seg sm">' + SPEEDS.map(function (s, i) { return '<button data-w="speed" data-v="' + i + '" class="' + (W.speed === i ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div>', '', '<small>' + esc(w.inet[W.speed]) + '</small>');
     h += row('인터넷 요금', '<span class="num">' + won(x.inet) + '</span>');
     h += row('TV', '<button class="sel selbtn" data-act="pickTV">' + (x.tv ? esc(tvLabel(x.tv)) : 'TV 안 함 (눌러서 선택)') + '</button>');

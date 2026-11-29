@@ -1157,3 +1157,20 @@ body.no-admin .adm-link { display: none; }
 .sm-it span{font-weight:700;font-size:13.5px}
 .sm-it small{grid-column:1/-1;color:#6B7280;font-size:12.5px;line-height:1.5}
 .sm-it.on{border-color:#111827;box-shadow:inset 0 0 0 1px #111827;background:#F5F6F8}
+
+/* 유선: 인터넷 상품 탭 · 속도를 가로 한 줄로 넓게 */
+.wbar{padding:12px 16px 10px;border-bottom:1px solid #EEF1F5}
+.wbar-k{font-size:14px;font-weight:700;color:#374151;margin-bottom:8px}
+.wbar-k small{font-weight:600;color:#9CA3AF;margin-left:6px}
+.wtabs{display:flex;width:100%;border:1.5px solid #E1E5EC;border-radius:10px;overflow-x:auto;background:#fff;scrollbar-width:none}
+.wtabs::-webkit-scrollbar{display:none}
+.wtabs button{flex:1 0 auto;min-height:44px;padding:6px 12px;border:0;border-right:1px solid #E1E5EC;background:#fff;font-size:14px;font-weight:700;color:#4B5563;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.wtabs button:last-child{border-right:0}
+.wtabs button small{font-size:11.5px;font-weight:600;color:#9CA3AF}
+.wtabs button.on{background:#111827;color:#fff}
+.wtabs button.on small{color:#D1D5DB}
+@media (max-width:760px){.wtabs button{font-size:13px;padding:6px 10px}}
+.wbar{padding:12px 0 10px}
+.wtabs{overflow:hidden}
+.wtabs button{flex:1 1 0;min-width:0;white-space:normal;word-break:keep-all;line-height:1.25;text-align:center;padding:6px 4px;font-size:13.5px}
+@media (max-width:760px){.wtabs button{font-size:12px;padding:6px 2px}.wtabs button small{font-size:10.5px}}
