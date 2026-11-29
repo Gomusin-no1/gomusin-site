@@ -125,10 +125,22 @@
     plan: function (id) { return this.data.plans.find(function (p) { return p.id === id; }); },
     plansOf: function (cid) { return this.data.plans.filter(function (p) { return p.carrier === cid; }).sort(function (a, b) { return b.fee - a.fee; }); },
     store: function (id) { return this.data.stores.find(function (s) { return s.id === id; }) || this.data.stores[0]; },
+    /* 요금제별 공식 값(DEFAULT_DATA.planSub). 매장에서 구간 표를 직접 고쳤으면 그 값을 써요. 없으면 undefined */
+    planSub: function (did, cid, p) {
+      var def = window.DEFAULT_DATA || {}, t = ((def.planSub || {})[cid] || {})[p && p.name];
+      if (!t) return undefined;
+      var arr = (this.data.subsidy[did] || {})[cid], dv = ((def.subsidy || {})[did] || {})[cid];
+      if (arr && dv && JSON.stringify(arr) !== JSON.stringify(dv)) return undefined;
+      return t[did] == null ? null : n0(t[did]);
+    },
     subsidy: function (did, cid, pid) {
       var p = this.plan(pid); if (!p) return 0;
+      var ps = this.planSub(did, cid, p); if (ps !== undefined) return ps || 0;
       var arr = (this.data.subsidy[did] || {})[cid];
       if (!arr) return 0;
+      /* 요금제별 공식값을 받은 통신사인데 이 요금제는 못 받았으면 (매장이 직접 고친 값이 아니면) 짐작하지 않고 0원 → 화면에 "확인 못 함" */
+      var def = window.DEFAULT_DATA || {}, dv = ((def.subsidy || {})[did] || {})[cid];
+      if ((def.planSub || {})[cid] && dv && JSON.stringify(arr) === JSON.stringify(dv)) return 0;
       return n0(arr[Math.max(0, Math.min(arr.length - 1, (p.tier || 1) - 1))]);
     }
   };
