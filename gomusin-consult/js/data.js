@@ -679,7 +679,7 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
     subsidyNote: 'LG U+ 는 공식 공시지원금(2026-11-26)이에요. SKT · KT 는 LG U+ 값을 참고로 넣은 것이라 오늘 정책으로 고쳐 주세요.',
 
     /* 할인 자료 (SKT · LG U+: 사장님 캡처 2026-11-27 기준) · discVer 를 올리면 매장 기기 자료도 새 값으로 바뀌어요 */
-    discVer: 7,
+    discVer: 8,
     /* 공통지원금 개통 후 요금제 변경 기준 (차액정산금 면제). 사장님 확정값 · 매일 업데이트가 덮어쓰지 않아요 */
     planChange: {
       skt: { days: 185, min: 42000, ok: true, src: '사장님 확정 (2026-11-27)' },
@@ -742,8 +742,21 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
       { id: 'skt-b6', carrier: 'skt', issuer: '하나', name: '하나 CLUB SK (모바일)', tiers: '400000:5000,700000:10000,1000000:15000', promo: '', note: '', color: '#3D3F45' },
       { id: 'skt-b7', carrier: 'skt', issuer: '하나', name: '하나 CLUB SK (카드) 일반', tiers: '400000:2000,700000:3000,1000000:6000', promo: '', note: '', color: '#3D3F45' },
       { id: 'skt-b8', carrier: 'skt', issuer: '하나', name: '하나 CLUB SK (카드) LTE', tiers: '400000:4000,700000:7000,1000000:13000', promo: '', note: '', color: '#3D3F45' },
-      { id: 'kt-c1', carrier: 'kt', issuer: '현대', name: 'KT 제휴 통신할인카드 (예시)', tiers: '500000:15000,1000000:20000', promo: '', note: '확인 필요', color: '#7FD0D6' },
-      { id: 'kt-c2', carrier: 'kt', issuer: '신한', name: 'KT 제휴 통신할인카드 (예시)', tiers: '300000:15000,700000:20000', promo: '', note: '확인 필요', color: '#3B2FD6' },
+      { id: 'kt-c1', carrier: 'kt', issuer: '국민', name: 'KT DC Plus KB국민카드', tiers: '300000:7000,700000:11000', promo: '', note: '', color: '#E9ECF2' },
+      { id: 'kt-c2', carrier: 'kt', issuer: '삼성', name: 'KT 삼성카드', tiers: '300000:20000,700000:21000,1200000:22000', promo: '추가할인 프로모션', note: '', color: '#B3131B' },
+      { id: 'kt-c3', carrier: 'kt', issuer: '현대', name: '현대카드 M Edition3 (청구할인형 2.0)', tiers: '1000000:22000,1500000:40000', promo: '', note: '', color: '#7FD0D6' },
+      { id: 'kt-c4', carrier: 'kt', issuer: '현대', name: '현대카드 M Edition3 (청구할인형)', tiers: '300000:13000,700000:18000', promo: '', note: '', color: '#8FD8C8' },
+      { id: 'kt-c5', carrier: 'kt', issuer: '현대', name: '현대카드 M Edition3 (통신할인형 2.0)', tiers: '500000:34000,1000000:35000', promo: '캐시백 프로모션', note: '', color: '#8FD8C8' },
+      { id: 'kt-c6', carrier: 'kt', issuer: '신한', name: 'KT 가족만족 DC 신한카드', tiers: '300000:22000,700000:27000', promo: '추가할인 프로모션', note: '', color: '#8A6A5A' },
+      { id: 'kt-c7', carrier: 'kt', issuer: '신한', name: 'KT 으랏차차 신한카드', tiers: '500000:23000,2000000:46000', promo: '캐시백 프로모션', note: '', color: '#6B2FA0' },
+      { id: 'kt-c8', carrier: 'kt', issuer: '롯데', name: 'KT DC 롯데카드', tiers: '400000:28000,800000:29000', promo: '추가할인 프로모션', note: '', color: '#4A4A4F' },
+      { id: 'kt-c9', carrier: 'kt', issuer: '하나', name: 'KT DC PLUS 고객용 더 심플 하나카드', tiers: '300000:10000,800000:15000', promo: '', note: '', color: '#5B4FC4' },
+      { id: 'kt-c10', carrier: 'kt', issuer: 'BC', name: 'KT DC Plus BC바로카드', tiers: '300000:8000,700000:15000', promo: '추가할인 프로모션', note: '', color: '#2A2A2E' },
+      { id: 'kt-c11', carrier: 'kt', issuer: 'BC', name: 'KT SUPER DC BC 바로카드', tiers: '400000:13000,800000:14000,1200000:15000', promo: '추가할인 프로모션', note: '', color: '#1E1E22' },
+      { id: 'kt-c12', carrier: 'kt', issuer: '우리', name: 'KT 36 Plus 우리카드', tiers: '400000:24000,800000:29000,1200000:31000', promo: '추가할인 프로모션', note: '', color: '#F2F2F2' },
+      { id: 'kt-c13', carrier: 'kt', issuer: '우리', name: 'KT Plus 우리카드', tiers: '400000:10000,800000:15000,1200000:20000', promo: '', note: '', color: '#F7F7F7' },
+      { id: 'kt-c14', carrier: 'kt', issuer: '기업', name: 'olleh Super DC IBK 기업BC카드 (슈퍼DC)', tiers: '300000:7000,700000:15000', promo: '', note: '', color: '#EDEFF3' },
+      { id: 'kt-c15', carrier: 'kt', issuer: '대구', name: 'olleh Super DC iM뱅크카드 (슈퍼DC)', tiers: '300000:7000,700000:15000', promo: '', note: '', color: '#EDEFF3' },
       { id: 'lgu-b1', carrier: 'lgu', issuer: '국민', name: 'LG U+ KB 심플라이트2 카드', tiers: '300000:7000,700000:11000', promo: '', note: '', color: '#E9EAF0' },
       { id: 'lgu-b2', carrier: 'lgu', issuer: '삼성', name: 'LG U+ 삼성카드', tiers: '300000:20000,700000:21000,1200000:22000', promo: '추가할인 프로모션', note: '', color: '#F7F2F7' },
       { id: 'lgu-b3', carrier: 'lgu', issuer: '현대', name: '현대카드 M Edition3 (통신할인형 2.0)', tiers: '500000:34000,1000000:35000', promo: '추가할인 프로모션', note: '', color: '#7FD0D6' },
@@ -808,7 +821,7 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
     militaryRate: 20,
     cautions: '- 요금제는 개통 후 6개월(183일) 유지해 주세요. 먼저 바꾸면 지원금 차액이 청구될 수 있어요.\n- 부가서비스는 안내한 기간이 지나면 해지해 주세요.\n- 번호이동은 이전 통신사 남은 할부금 · 위약금이 따로 청구될 수 있어요.',
 
-    addonVer: 3,
+    addonVer: 4,
     addons: [
       { id: 'skt-ac-hi', grp: 'T 올케어+6', carrier: 'skt', kind: '보험', name: 'T 올케어+6 고급', fee: 9000, months: 0, dev: 'A', minP: 0, maxP: 0, cond: '', push: '' },
       { id: 'skt-ac-mid', grp: 'T 올케어+6', carrier: 'skt', kind: '보험', name: 'T 올케어+6 일반', fee: 7100, months: 0, dev: 'A', minP: 0, maxP: 0, cond: '', push: '' },
@@ -851,6 +864,13 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
       { id: 'lgu-bmid', grp: '폰안심패스', carrier: 'lgu', kind: '보험', name: '폰안심패스 파손 일반', fee: 4900, months: 0, dev: 'A', minP: 0, maxP: 1000001, cond: '파손만 · 100만원 이하', push: '' },
       { id: 'lgu-ff', grp: '폴드 · 플립', carrier: 'lgu', kind: '보험', name: '폰안심패스 폴드/플립', fee: 10500, months: 0, dev: 'FO,FL', minP: 0, maxP: 0, cond: '', push: '' },
       { id: 'lgu-ffb', grp: '폴드 · 플립', carrier: 'lgu', kind: '보험', name: '폰안심패스 폴드/플립 파손', fee: 9500, months: 0, dev: 'FO,FL', minP: 0, maxP: 0, cond: '파손만', push: '' },
+      { id: 'lgu-swap300', grp: '폰교체패스', carrier: 'lgu', kind: '보험', name: '폰교체패스 300', fee: 15990, months: 0, dev: 'A,I', minP: 2500001, maxP: 0, cond: '출고가 250만원 초과 · 36개월 · 교체 2회 · 무제한 수리', push: '' },
+      { id: 'lgu-swap250', grp: '폰교체패스', carrier: 'lgu', kind: '보험', name: '폰교체패스 250', fee: 13990, months: 0, dev: 'A,I', minP: 2000001, maxP: 2500001, cond: '출고가 200~250만원 · 36개월 · 교체 2회 · 무제한 수리', push: '' },
+      { id: 'lgu-swap200', grp: '폰교체패스', carrier: 'lgu', kind: '보험', name: '폰교체패스 200', fee: 12990, months: 0, dev: 'A,I', minP: 1500001, maxP: 2000001, cond: '출고가 150~200만원 · 36개월 · 교체 2회 · 무제한 수리', push: '' },
+      { id: 'lgu-swap150', grp: '폰교체패스', carrier: 'lgu', kind: '보험', name: '폰교체패스 150', fee: 9990, months: 0, dev: 'A,I', minP: 1000001, maxP: 1500001, cond: '출고가 100~150만원 · 36개월 · 교체 2회 · 무제한 수리', push: '' },
+      { id: 'lgu-swap100', grp: '폰교체패스', carrier: 'lgu', kind: '보험', name: '폰교체패스 100', fee: 7990, months: 0, dev: 'A,I', minP: 500001, maxP: 1000001, cond: '출고가 50~100만원 · 36개월 · 교체 2회 · 무제한 수리', push: '' },
+      { id: 'lgu-swap50', grp: '폰교체패스', carrier: 'lgu', kind: '보험', name: '폰교체패스 50', fee: 5990, months: 0, dev: 'A,I', minP: 0, maxP: 500001, cond: '출고가 50만원 이하 · 36개월 · 교체 2회 · 무제한 수리', push: '' },
+      { id: 'lgu-swapff', grp: '폰교체패스', carrier: 'lgu', kind: '보험', name: '폰교체패스 플립/폴드', fee: 13990, months: 0, dev: 'FO,FL', minP: 0, maxP: 0, cond: '36개월 · 교체 2회 · 무제한 수리', push: '' },
       { id: 'lgu-ihi', grp: '폰안심패스 I (아이폰)', carrier: 'lgu', kind: '보험', name: '폰안심패스 I 고급', fee: 10000, months: 0, dev: 'I', minP: 1500001, maxP: 0, cond: '출고가 150만원 초과', push: '' },
       { id: 'lgu-imid', grp: '폰안심패스 I (아이폰)', carrier: 'lgu', kind: '보험', name: '폰안심패스 I 일반', fee: 8000, months: 0, dev: 'I', minP: 1000001, maxP: 1500001, cond: '출고가 100~150만원', push: '' },
       { id: 'lgu-ilite', grp: '폰안심패스 I (아이폰)', carrier: 'lgu', kind: '보험', name: '폰안심패스 I 라이트', fee: 5700, months: 0, dev: 'I', minP: 0, maxP: 1000001, cond: '출고가 100만원 이하', push: '' },
@@ -887,6 +907,8 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
       { id: 'kt-catch', grp: '통화편의', carrier: 'kt', kind: '부가', name: '캐치콜', fee: 550, months: 0, cond: '멤버십 회원 처음 두 달 무료', push: '' },
       { id: 'kt-safebox', grp: '안심 · 보안', carrier: 'kt', kind: '부가', name: 'KT 안심박스', fee: 3300, months: 0, cond: '자녀 · 어르신 위치 알림', push: '' },
       { id: 'kt-share', grp: '생활 · 기타', carrier: 'kt', kind: '부가', name: '데이터쉐어링', fee: 5000, months: 0, cond: '', push: '' },
+      { id: 'lgu-rep-kyobo', grp: '대표 부가서비스', carrier: 'lgu', kind: '부가', name: '교보문고 sam + 구글 원', fee: 16500, months: 3, cond: '전자책 + 구글 원', push: '유치' },
+      { id: 'lgu-rep-vcol', grp: '대표 부가서비스', carrier: 'lgu', kind: '부가', name: 'V컬러링 음악감상 플러스 + 벨링 콘텐츠팩', fee: 15400, months: 3, cond: '', push: '유치' },
       { id: 'lgu-vcolor', grp: '컬러링 · 통화연결음', carrier: 'lgu', kind: '부가', name: 'V컬러링', fee: 3300, months: 3, cond: '', push: '유치' },
       { id: 'lgu-genie', grp: '음악', carrier: 'lgu', kind: '부가', name: '지니뮤직 마음껏 듣기', fee: 9600, months: 3, cond: '', push: '유치' },
       { id: 'lgu-feel', grp: '컬러링 · 통화연결음', carrier: 'lgu', kind: '부가', name: '필링', fee: 990, months: 3, cond: '', push: '유치' },
@@ -912,11 +934,67 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
     /* ---------- 인터넷 · TV (3년 약정, 부가세 포함, 월) ----------
        fees: [100M, 500M, 1G] · tv.fees: 인터넷에 더해지는 TV 요금 (속도별)
        bundleOff: 휴대폰과 결합하면 인터넷에서 빠지는 금액 (속도별) */
-    wiredTvVer: 3,
+    wiredTvVer: 4,
+    wiredVer: 2,
     wired: {
       kt: {
         install: { inet: [36000, 45000], tv: [15400, 19250], hours: '평일 9~18시 · 토 9~12시 · 야간 설치 안 됨', src: '설치 안내 비교 자료 (2025~2026)' },
         name: 'KT', inet: ['인터넷 슬림 (100M)', '인터넷 베이직 (500M)', '인터넷 에센스 (1G)'], fees: [22000, 33000, 38500],
+        prodNote: '인터넷 상품 · TV · 전화 · 결합 · 카드: 사장님 캡처 (2026-11-29)',
+        products: [
+          { id: 'basic', name: '기본상품', note: '인터넷을 기본으로, 필요하면 와이파이를 골라요.', items: [
+            { sp: '100M', name: '인터넷 슬림', fee: 22000, bi: 0, opts: 'WiFi 미적용:0, KT WiFi 7D:4950, 기가 와이파이 홈 ax:3300', desc: ['최대 100M · 경제적인 가격에 실속 있는 인터넷'] },
+            { sp: '200M', name: '인터넷 슬림 플러스', fee: 30250, bi: 0, opts: 'WiFi 미적용:0, KT WiFi 7D:4950, 기가 와이파이 홈 ax:3300', desc: ['최대 200M (하루 150GB 넘으면 그날만 100M)', '거래처에 정책 확인 후 가입'] },
+            { sp: '500M', name: '인터넷 베이직', fee: 33000, bi: 1, opts: 'WiFi 미적용:0, KT WiFi 7D:4950, 기가 와이파이 홈 ax:3300', desc: ['최대 500M · 100M 대비 5배 (하루 150GB 넘으면 그날만 100M)'] },
+            { sp: '1G', name: '인터넷 에센스', fee: 38500, bi: 2, opts: 'WiFi 미적용:0, KT WiFi 7D:4950, 기가 와이파이 홈 ax:3300', desc: ['최대 1G · 100M 대비 10배 기가급 인터넷 (하루 150GB 넘으면 그날만 100M)'] },
+            { sp: '2.5G', name: '인터넷 프리미엄', fee: 44000, bi: 2, opts: 'WiFi 미적용:0, KT WiFi 7D:4950, 기가 와이파이 홈 ax:3300', desc: ['최대 2.5G · 끊김 없는 인터넷 (하루 250GB 넘으면 그날만 100M)', 'GiGA WiFi 최대 5천원 할인 · PC 2대까지'] },
+            { sp: '5G', name: '인터넷 프리미엄 플러스', fee: 60500, bi: 2, opts: '기가 와이파이 홈 ax:0, 기가 와이파이 홈 ax 2대:0', desc: ['최대 5G (하루 500GB 넘으면 그날만 100M)', 'GiGA WiFi 공유기 2대 기본 · PC 3대까지'] },
+            { sp: '10G', name: '인터넷 슈퍼프리미엄', fee: 88000, bi: 2, opts: '기가 와이파이 홈 ax:0, 기가 와이파이 홈 ax 2대:0', desc: ['최대 10G (하루 1,000GB 넘으면 그날만 100M)', 'GiGA WiFi 공유기 2대 기본 · PC 5대까지'] }
+          ] },
+          { id: 'wifi', name: 'WIFI패키지', note: '인터넷과 와이파이를 한 번에, 할인된 가격으로 주는 패키지예요.', items: [
+            { sp: '100M', name: '인터넷 슬림 와이파이', fee: 23100, bi: 0, opts: '기가 와이파이 홈 ax:0, KT WiFi 7D:1100', desc: ['최대 100M', 'GiGA WiFi 공유기 1대 기본 제공'] },
+            { sp: '500M', name: '인터넷 베이직 와이파이', fee: 34100, bi: 1, opts: '기가 와이파이 홈 ax:0, KT WiFi 7D:1100', desc: ['최대 500M (하루 150GB 넘으면 그날만 100M)', 'GiGA WiFi 공유기 1대 기본 제공'] },
+            { sp: '1G', name: '인터넷 에센스 와이파이', fee: 38500, bi: 2, opts: '기가 와이파이 홈 ax:0, KT WiFi 7D:1100', desc: ['최대 1G (하루 150GB 넘으면 그날만 100M)', 'GiGA WiFi 공유기 1대 기본 제공'] },
+            { sp: '2.5G', name: '인터넷 프리미엄 와이파이', fee: 44000, bi: 2, opts: '기가 와이파이 홈 ax:0, KT WiFi 7D:0', desc: ['최대 2.5G (하루 250GB 넘으면 그날만 100M)'] }
+          ] },
+          { id: 'wi', name: 'GiGA Wi 인터넷', note: '인터넷 + 기본 와이파이 + GiGA WiFi Buddy(ax)를 주는 패키지예요.', items: [
+            { sp: '100M', name: '인터넷 슬림 와이드', fee: 23100, bi: 0, opts: '기가 와이파이 홈 ax + 버디 ax:1650, KT WiFi 7D + 버디 ax:2750', desc: ['최대 100M', '공유기 1대 + WiFi Buddy(ax) 1대 (선 없이 집 안 어디서나 와이파이)'] },
+            { sp: '500M', name: '인터넷 베이직 와이드', fee: 34100, bi: 1, opts: '기가 와이파이 홈 ax + 버디 ax:1650, KT WiFi 7D + 버디 ax:2750', desc: ['최대 500M (하루 150GB 넘으면 그날만 100M)', '공유기 1대 + WiFi Buddy(ax) 1대'] },
+            { sp: '1G', name: '인터넷 에센스 와이드', fee: 38500, bi: 2, opts: '기가 와이파이 홈 ax + 버디 ax:1650, KT WiFi 7D + 버디 ax:2750', desc: ['최대 1G (하루 150GB 넘으면 그날만 100M)', '공유기 1대 + WiFi Buddy(ax) 1대'] },
+            { sp: '2.5G', name: '인터넷 프리미엄 와이드', fee: 44000, bi: 2, opts: '기가 와이파이 홈 ax + 버디 ax:1650, KT WiFi 7D + 버디 ax:1650', desc: ['최대 2.5G (하루 250GB 넘으면 그날만 100M)', '공유기 1대 + WiFi Buddy(ax) 1대'] }
+          ] },
+          { id: 'single', name: 'GiGA Wi 싱글', note: '유선 인터넷 없이 와이파이만 쓰는 상품이에요. 인터넷을 적게 쓰고 TV를 주로 보는 분께 알맞아요.', items: [
+            { sp: '500M', name: '싱글 인터넷 베이직', fee: 26400, bi: 1, opts: '기가 와이파이 홈 ax:0', desc: ['최대 500M 무선 WiFi 인터넷 (하루 150GB 넘으면 그날만 100M)', '동시 접속 3대 (더 필요하면 추가 단말 가입)'] }
+          ] },
+          { id: 'safe', name: '안심 인터넷 패키지', note: '악성코드 차단 · 시간 관리 · 유해 차단 · 게임 등 프로그램 차단과 KT 안심박스를 주는 패키지예요.', items: [
+            { sp: '100M', name: '인터넷 슬림팩S', fee: 23650, bi: 0, opts: '기가 와이파이 홈 ax:1100, KT WiFi 7D:2200', desc: ['최대 100M', '유해 사이트 · 악성코드 차단 · 이용 시간 관리 · 스미싱 차단 · PC 원격', '안심박스 2대 기본 제공'] },
+            { sp: '100M+', name: '인터넷 슬림팩M', fee: 24750, bi: 0, opts: '기가 와이파이 홈 ax + 버디 ax:1650, KT WiFi 7D + 버디 ax:2750', desc: ['최대 100M', '공유기 1대 + WiFi Buddy(ax) 1대 · 안심박스 2대 기본 제공'] },
+            { sp: '500M', name: '인터넷 베이직팩S', fee: 34650, bi: 1, opts: '기가 와이파이 홈 ax:1100, KT WiFi 7D:2200', desc: ['최대 500M (하루 150GB 넘으면 그날만 100M)', '안심 서비스 · 안심박스 2대 기본 제공'] },
+            { sp: '1G', name: '인터넷 에센스팩S', fee: 40150, bi: 2, opts: '기가 와이파이 홈 ax:0, KT WiFi 7D:1100', desc: ['최대 1G (하루 150GB 넘으면 그날만 100M)', '안심 서비스 · 안심박스 2대 기본 제공'] },
+            { sp: '2.5G', name: '인터넷 프리미엄팩S', fee: 45650, bi: 2, opts: '기가 와이파이 홈 ax:0, KT WiFi 7D:0', desc: ['최대 2.5G (하루 250GB 넘으면 그날만 100M)', '안심 서비스 · 안심박스 2대 기본 제공'] }
+          ] }
+        ],
+        phones: [
+          { id: 'n-w3000', kind: '일반 전화', name: '유선 3000', fee: 8470, desc: '집전화 · 인터넷전화로 거는 통화 3,000분 무료 (휴대폰 제외)' },
+          { id: 'n-wm3000', kind: '일반 전화', name: '유무선 3000', fee: 11550, desc: 'KT 휴대폰 · 집전화 · 인터넷전화로 거는 통화 3,000분 무료' },
+          { id: 'n-ai1', kind: '일반 전화', name: 'AI 전화 인사말', fee: 7900, desc: '30분 무료통화 + AI 통화비서 인사말 (사장이지 앱)' },
+          { id: 'n-ai2', kind: '일반 전화', name: 'AI 전화 통화편의', fee: 9900, desc: '30분 무료통화 + AI 인사말 · 착신전환 · AI 메모 · 수신 이력' },
+          { id: 'n-ai3', kind: '일반 전화', name: 'AI 전화 통화녹음', fee: 12100, desc: '30분 무료통화 + 통화편의 + 통화녹음 100건 · 텍스트 변환 · 요약' },
+          { id: 'n-basic', kind: '일반 전화', name: '기본요금제', fee: 5720, desc: '판매점 · 대리점 가입 안 됨 (지사 · 고객센터만)' },
+          { id: 'i-our3000', kind: '인터넷 전화', name: '우리끼리 3000', fee: 5390, dev: 3972, desc: '망내 유선 3,000분 · 문자 150건' },
+          { id: 'i-w3000', kind: '인터넷 전화', name: '유선 3000', fee: 8470, dev: 3972, desc: '망내외 유선 3,000분' },
+          { id: 'i-wm3000', kind: '인터넷 전화', name: '유무선 3000', fee: 11550, desc: 'KT 휴대폰 · 유선 3,000분 (단말기 구매 0원)' },
+          { id: 'i-std', kind: '인터넷 전화', name: '표준', fee: 2970, dev: 3972, desc: '음성 · 영상 1.5원/초 · 거래처에 따라 정책 안 될 수 있음' },
+          { id: 'i-basic', kind: '인터넷 전화', name: '기본요금제', fee: 2200, dev: 3972, desc: '판매점 · 대리점 가입 안 됨 (지사 · 고객센터만)' }
+        ],
+        bundles: [
+          { name: '총액결합할인', desc: 'KT 휴대폰 가족 회선 수에 따라 인터넷 + 휴대폰(최대 10회선) 할인 (기여도 · 지정회선 · 동일 할인 중 1개)' },
+          { name: '프리미엄 가족결합', desc: '인터넷 + 휴대폰 월정액 77,000원 이상 결합 시 휴대폰(최대 10회선) · 인터넷 할인' },
+          { name: '정액결합할인', desc: '휴대폰 1회선 이상 + 인터넷 1회선 결합 시 휴대폰(최대 10회선) · 인터넷 할인' },
+          { name: '따로 살아도 가족결합', desc: '2번째 회선부터 인터넷/TV 수만큼 추가 할인 (최대 5회선) · 추가 회선 기준으로 상담' },
+          { name: '프리미엄 싱글결합', desc: '인터넷 500M 이상 + 휴대폰 77,000원 이상이면 휴대폰 월정액 25% 할인 (휴대폰 1회선만)' },
+          { name: '인터넷뭉올', desc: '2016-08-01부터 신규 결합 안 됨 (회선 추가만) · 휴대폰 최대 5회선' }
+        ],
         tv: [
           { id: 'kt-basic', name: '지니TV 베이직', ch: 236, fee: 14740, stbs: '셋톱박스 미적용:0, 지니TV 탭4:8779, 지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '지상파 · 종편 등 기본 채널' },
           { id: 'kt-lite', name: '지니TV 라이트', ch: 240, fee: 15840, stbs: '셋톱박스 미적용:0, 지니TV 탭4:8779, 지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '애니박스 · KBS Sports · SPOTV+ 등 인기 채널' },
@@ -927,14 +1005,54 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
           { id: 'kt-kids', name: '지니TV 키즈랜드팩 초이스', ch: 266, fee: 24816, stbs: '셋톱박스 미적용:0, 지니TV 탭4:8779, 지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '에센스 채널 + 키즈랜드팩' },
           { id: 'kt-disney-std', name: '지니TV 디즈니+ 초이스 스탠다드', ch: 266, fee: 29480, stbs: '지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '에센스 채널 + 디즈니+ 스탠다드', note: '만 19세 이상 · 디즈니+ 계정 연결 필수' },
           { id: 'kt-disney-pre', name: '지니TV 디즈니+ 초이스 프리미엄', ch: 266, fee: 32480, stbs: '지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '에센스 채널 + 디즈니+ 프리미엄', note: '만 19세 이상 · 디즈니+ 계정 연결 필수' },
-          { id: 'kt-super', name: '지니TV 슈퍼팩 초이스', ch: 266, fee: 29480, stbs: '지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '에센스 채널 + 슈퍼팩', note: '셋톱박스 종류는 사진에서 잘려 확인 필요' }
+          { id: 'kt-super', name: '지니TV 슈퍼팩 초이스', ch: 266, fee: 29480, stbs: '셋톱박스 미적용:0, 지니TV 탭4:8779, 지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '에센스 채널 + 프라임 슈퍼팩 (영화 · 국내/해외 드라마 · 애니 · 예능)' },
+          { id: 'kt-tving-std', name: '지니TV 티빙 초이스 스탠다드', ch: 266, fee: 31980, stbs: '지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '에센스 채널 + 티빙 스탠다드 (2대 동시 · FHD)', note: '만 19세 이상 · 법인 · 개인사업자 가입 안 됨' },
+          { id: 'kt-tving-pre', name: '지니TV 티빙 초이스 프리미엄', ch: 266, fee: 35480, stbs: '지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '에센스 채널 + 티빙 프리미엄 (4대 동시 · 4K/FHD)', note: '만 19세 이상 · 법인 · 개인사업자 가입 안 됨' },
+          { id: 'kt-nf-hd', name: '지니TV 넷플릭스 초이스 HD', ch: 266, fee: 31980, stbs: '지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '넷플릭스 스탠다드 + 지니TV 에센스 266개 채널', note: '만 19세 이상' },
+          { id: 'kt-nf-uhd', name: '지니TV 넷플릭스 초이스 UHD', ch: 266, fee: 35480, stbs: '지니TV 사운드바:8800, 기가지니4:6600, 기가지니2:4400, 기가지니A2 케어:5500', desc: '넷플릭스 프리미엄 + 지니TV 에센스 266개 채널', note: '만 19세 이상' },
+          { id: 'kt-sky-basic', name: '지니TV 스카이라이프 베이직', ch: 219, fee: 14740, stbs: '일반:2200', desc: 'JTBC Golf · KBS N Sports · SBS Sports 등 219개 채널' },
+          { id: 'kt-sky-lite', name: '지니TV 스카이라이프 라이트', ch: 220, fee: 15840, stbs: '일반:2200', desc: '중화TV · 매일경제TV · 스크린 등 220개 채널' },
+          { id: 'kt-sky-ess', name: '지니TV 스카이라이프 에센스', ch: 225, fee: 20240, stbs: '일반:2200', desc: '채널W · 쿠키건강TV · 동아TV 등 225개 전 채널' },
+          { id: 'kt-sky-enter', name: '지니TV 스카이라이프 엔터', ch: 225, fee: 24816, stbs: '일반:2200', desc: '스카이라이프 에센스 채널 + 매월 유료콘텐츠 1만원 쿠폰 (말일 소멸)' },
+          { id: 'kt-sky-kids', name: '지니TV 스카이라이프 프라임 키즈랜드', ch: 225, fee: 24816, stbs: '일반:2200', desc: '스카이라이프 에센스 채널 + 프라임 키즈랜드팩 (콘텐츠 8만 편 무제한)' }
         ],
         stb: 3300, wifi: [1100, 1100, 0], tel: 6050,
         bundleOff: [3300, 11000, 11000], bundleName: '총액결합할인', mobileHint: '휴대폰 회선마다 3,300 ~ 27,610원'
       },
       skt: {
         install: { inet: [36300, 45375], tv: [17600, 22000], hours: '평일 9~18시 · 토 10~12시', src: '설치 안내 비교 자료 (2025~2026)' },
-        name: 'SK브로드밴드', inet: ['광랜 (100M)', '기가라이트 (500M)', '기가 (1G)'], fees: [22000, 33000, 38500],
+        name: 'SK텔레콤', inet: ['광랜 (100M)', '기가라이트 (500M)', '기가 (1G)'], fees: [22000, 33000, 38500],
+        prodNote: '인터넷 상품 · 와이파이 · 전화 · 스마트홈: 사장님 캡처 (2026-11-29)',
+        products: [
+          { id: 'basic', name: '기본상품', note: '인터넷을 기본으로, 필요하면 와이파이를 골라요.', items: [
+            { sp: '100M', name: '광랜인터넷 100M', fee: 22000, bi: 0, opts: 'WiFi 미적용:0, Giga WiFi 7:5500, Giga WiFi:3300', desc: ['최대 100M 속도로 경제적인 가격에 실속 있는 인터넷'] },
+            { sp: '500M', name: '기가라이트인터넷 500M', fee: 33000, bi: 1, opts: 'WiFi 미적용:0, Giga WiFi 7:5500, Giga WiFi:3300', desc: ['최대 500M · 100M 대비 5배 빠른 인터넷 (하루 150GB 넘으면 그날만 100M)'] },
+            { sp: '1G', name: '기가인터넷 1G', fee: 38500, bi: 2, opts: 'WiFi 미적용:0, Giga WiFi 7:5500, Giga WiFi:3300, Giga WiFi 프리미엄:5500', desc: ['최대 1G · 100M 대비 10배 빠른 기가급 인터넷 (하루 150GB 넘으면 그날만 100M)'] }
+          ] },
+          { id: 'wifi', name: 'WIFI통합상품', note: '인터넷과 와이파이를 한 번에, 할인된 가격으로 골라요.', items: [
+            { sp: '100M', name: '광랜인터넷 와이파이', fee: 23100, bi: 0, opts: 'Giga WiFi:0, Giga WiFi 7:1100', desc: ['최대 100M · GiGA WiFi 공유기 1대 기본 제공'] },
+            { sp: '500M', name: '기가라이트인터넷 와이파이', fee: 34100, bi: 1, opts: 'Giga WiFi:0, Giga WiFi 7:1100', desc: ['최대 500M (하루 150GB 넘으면 그날만 100M)', 'GiGA WiFi 공유기 1대 기본 제공'] },
+            { sp: '1G', name: '기가인터넷 와이파이', fee: 39600, bi: 2, opts: 'Giga WiFi:0, Giga WiFi 7:1100', desc: ['최대 1G (하루 150GB 넘으면 그날만 100M)', 'GiGA WiFi 공유기 1대 기본 제공'] },
+            { sp: '2.5G', name: '기가프리미엄X2.5', fee: 44000, bi: 2, opts: 'Giga WiFi 7:0, Giga WiFi 프리미엄:0', desc: ['최대 2.5G · 끊김 없는 안정된 인터넷 (하루 300GB 넘으면 그날만 100M)', 'GiGA WiFi 프리미엄 공유기 1대 기본 제공'] },
+            { sp: '5G', name: '기가프리미엄X5', fee: 55000, bi: 2, opts: 'Giga WiFi 7:0, Giga WiFi 프리미엄:0', desc: ['최대 5G (하루 500GB 넘으면 그날만 100M)', 'GiGA WiFi 프리미엄 공유기 1대 기본 제공'] },
+            { sp: '10G', name: '기가프리미엄X10', fee: 82500, bi: 2, opts: 'Giga WiFi 7:0, Giga WiFi 프리미엄:0', desc: ['최대 10G · 가장 빠른 인터넷 (하루 1TB 넘으면 그날만 100M)', 'GiGA WiFi 프리미엄 공유기 1대 기본 제공'] }
+          ] }
+        ],
+        phones: [
+          { id: 'n-basic', kind: '일반 전화', name: '기본 요금제', fee: 1100, desc: '시내 42.9원/3분 · 휴대폰 15.95원/10초' },
+          { id: 'n-free5000', kind: '일반 전화', name: '집전화 프리 5000', fee: 7700, desc: '집전화 가입자끼리 무제한 무료 통화' },
+          { id: 'n-free250', kind: '일반 전화', name: '무료 250', fee: 11000, desc: '음성 250분 · 온가족무료 4인 결합 시 기본료 무료' },
+          { id: 'i-basic', kind: '인터넷 전화', name: '기본 요금제', fee: 2200, desc: '망내 070 무료 · 휴대폰 12.87원/10초 · 시내외 41.8원/3분 (단말기 미구매)' },
+          { id: 'i-free5000', kind: '인터넷 전화', name: '집전화 프리 5000', fee: 7700, desc: '집전화 가입자끼리 무제한 무료 통화 (단말기 미구매)' },
+          { id: 'i-free250', kind: '인터넷 전화', name: '무료 250', fee: 11000, desc: '음성 250분 · 온가족무료 4인 결합 시 기본료 무료 (단말기 미구매)' }
+        ],
+        smart: [
+          { id: 'sk-one', name: '스마트홈 One (기기 1대마다)', fee: 1100, desc: '집 안 생활 기기를 밖에서 확인 · 관리' },
+          { id: 'sk-all', name: '스마트홈 모두쓰기', fee: 9900, desc: '기기 대수 상관없이 무제한 연결' },
+          { id: 'sk-bridge', name: '브릿지 (분납)', fee: 608, desc: '와이파이 공유기와 연결해 스마트홈 기기 제어 · 일시납이면 20,000원' },
+          { id: 'sk-tracker', name: '삼성 SmartThings 트래커 (일시납)', fee: 0, once: 66000, desc: '실내에서도 위치 확인 · LTE-M 선불 99 요금제와 함께' }
+        ],
+        smartNote: '자사 인터넷 · 3년 약정 기준',
         tv: [
           { id: 'skb-eco', name: 'B tv 이코노미', ch: 183, fee: 12100, stbs: '애플TV 3세대:6600, Btv Air 4세대:8800, Btv Air 3세대:8800, AI 5 셋톱 케어:5500, AI 4 vision:8800, AI Sound Max:8800, AI 스피커형:6600, AI:6600, UHD:4400, Smart3 미니:4400, Smart3:4400', desc: '드라마 · 예능 등 주요 채널' },
           { id: 'skb-std', name: 'B tv 스탠다드', ch: 236, fee: 15400, stbs: '애플TV 3세대:6600, Btv Air 4세대:8800, Btv Air 3세대:8800, AI 5 셋톱 케어:5500, AI 4 vision:8800, AI Sound Max:8800, AI 스피커형:6600, AI:6600, UHD:4400, Smart3 미니:4400, Smart3:4400', desc: '드라마 · 예능 · 애니 · 골프 · 스포츠 등' },
@@ -949,31 +1067,63 @@ KT|쏙쏙 청소년 모두다 막힘없이1GB+|40150|40150|40150|||1GB||1Mbps|�
           { id: 'skb-all-nfp', name: 'B tv All 넷플릭스 프리미엄', ch: 255, fee: 33200, stbs: 'AI 5 셋톱 케어:5500, AI 4 vision:8800, Smart3:4400', desc: 'All 채널 + 넷플릭스 프리미엄', note: '만 19세 이상' },
           { id: 'skb-pop100', name: 'B tv pop 100', ch: 111, fee: 7700, stbs: 'AI 스피커형:6600, Smart3:4400', desc: '지상파 · 종편 등 주요 채널 (케이블TV)', note: '결합 할인 안 됨', noBundle: true },
           { id: 'skb-pop180', name: 'B tv pop 180', ch: 186, fee: 11000, stbs: 'AI 스피커형:6600, Smart3:4400', desc: '지상파 · 종편 · 드라마 등 인기 채널 (케이블TV)', note: '결합 할인 안 됨', noBundle: true },
-          { id: 'skb-pop230', name: 'B tv pop 230', ch: 231, fee: 13200, stbs: 'AI 스피커형:6600, Smart3:4400', desc: '케이블TV 231개 채널', note: '결합 할인 안 됨', noBundle: true }
+          { id: 'skb-pop230', name: 'B tv pop 230', ch: 231, fee: 13200, stbs: 'AI 스피커형:6600, Smart3:4400', desc: '영화 · 스포츠/레저 · 뉴스/경제 등 231개 전 채널 (케이블TV)', note: '결합 할인 안 됨', noBundle: true },
+          { id: 'skb-pop180p', name: 'B tv pop 180+', ch: 186, fee: 18700, stbs: 'AI 스피커형:6600, Smart3:4400', desc: '영화 · 방송 · 애니 · 키즈 모든 장르 콘텐츠 + 186개 채널 (케이블TV)', note: '결합 할인 안 됨', noBundle: true },
+          { id: 'skb-pop230p', name: 'B tv pop 230+', ch: 231, fee: 20900, stbs: 'AI 스피커형:6600, Smart3:4400', desc: '모든 장르 콘텐츠 + 231개 채널 (케이블TV)', note: '결합 할인 안 됨', noBundle: true }
         ],
-        stb: 4400, wifi: [1100, 1100, 1100], tel: 1100,
+        stb: 4400, wifi: [3300, 3300, 3300], tel: 1100,
         bundleOff: [3300, 9900, 12100], bundleName: '요즘가족결합', mobileHint: '휴대폰 회선마다 3,500 ~ 24,000원'
       },
       lgu: {
         install: { inet: [36300, 45375], tv: [22000, 27500], tvOnly: [34100, 42625], hours: '평일 9~19시 · 주말 · 공휴일 · 야간 25% 추가', src: 'TV: LG U+ 공식 (2024-06-25 이후 가입) · 인터넷: 비교 자료' },
         name: 'LG U+', inet: ['광랜안심 (100M)', '기가슬림안심 (500M)', '기가안심 (1G)'], fees: [22000, 33000, 38500],
+        prodNote: '인터넷 상품 · TV · 스마트홈: 사장님 캡처 (2026-11-29)',
+        products: [
+          { id: 'basic', name: '기본상품', note: '인터넷 + 와이파이 + 유해차단을 함께 쓰는 상품이에요.', items: [
+            { sp: '100M', name: '와이파이기본 광랜 안심 100M', fee: 22000, bi: 0, opts: '기가WiFi:0, 기가WiFi 프리미엄:5500', desc: ['최대 100M · 경제적인 가격에 실속 있는 인터넷', 'GiGA WiFi 공유기 1대 기본 제공', '유해 사이트 · 악성코드 · 은닉 사이트 차단'] },
+            { sp: '200M', name: '와이파이기본 안심 200M', fee: 25300, bi: 0, opts: '기가WiFi6:0', desc: ['최대 200M · 100M 대비 2배 (하루 100GB 넘으면 그날만 100M)', '기가 WiFi6 공유기 1대 기본 제공', '유해 사이트 · 악성코드 차단'] },
+            { sp: '500M', name: '와이파이기본 기가 Slim안심 500M', fee: 33000, bi: 1, opts: '기가WiFi:0, 기가WiFi6:0, 기가WiFi 프리미엄:5500', desc: ['최대 500M · 100M 대비 5배 (하루 150GB 넘으면 그날만 100M)', 'GiGA WiFi 공유기 1대 기본 제공', '유해 사이트 · 악성코드 · 은닉 사이트 차단'] },
+            { sp: '1G', name: '와이파이기본 기가 안심 1G', fee: 38500, bi: 2, opts: '기가WiFi:0, 기가WiFi6:0, 기가WiFi 프리미엄:5500', desc: ['최대 1G · 100M 대비 10배', '와이파이 칸은 500M과 같게 넣어 뒀어요 (사진에서 잘림)'] }
+          ] },
+          { id: 'care', name: '프리미엄 안심 보상', note: '인터넷 + 와이파이 + 유해차단 + 안심/보상 케어를 함께 쓰는 상품이에요.', items: [
+            { sp: '100M', name: '프리미엄 안심 보상 100M', fee: 27500, bi: 0, opts: '기가WiFi6:0', desc: ['최대 100M · 실속 있는 인터넷', 'GiGA WiFi 공유기 1대 기본 제공', '스미싱 · 피싱 · 해킹 · 큐싱 의심 사이트 차단'] },
+            { sp: '200M', name: '프리미엄 안심 보상 200M', fee: 30800, bi: 0, opts: '기가WiFi6:0', desc: ['최대 200M (하루 100GB 넘으면 그날만 100M)', '기가 WiFi6 공유기 1대 기본 제공', '유해 사이트 · 악성코드 · 스미싱 · 피싱 · 해킹 · 큐싱 차단'] },
+            { sp: '500M', name: '프리미엄 안심 보상 500M', fee: 39600, bi: 1, opts: '기가WiFi7:0, 기가WiFi6 2대:0, 기가WiFi6 + 스마트홈 스피커:0', desc: ['최대 500M · 영상 시청에 알맞은 인터넷', '금융 보상 케어 서비스 기본 제공', '스미싱 · 피싱 · 해킹 · 큐싱 의심 사이트 차단'] },
+            { sp: '1G', name: '프리미엄 안심 보상 1G', fee: 45100, bi: 2, opts: '기가WiFi7:0, 기가WiFi6 2대:0, 기가WiFi6 + 스마트홈 스피커:0', desc: ['최대 1G · 100M 대비 10배 기가급 인터넷', '금융 보상 케어 서비스 기본 제공', '스미싱 · 피싱 · 해킹 · 큐싱 차단 · PC 최대 3대'] }
+          ] },
+          { id: 'prem', name: '프리미엄 안심', note: '인터넷 + 와이파이 + 유해차단 + (추가) 와이파이 또는 AI 스피커를 함께 쓰는 상품이에요.', items: [
+            { sp: '100M', name: '프리미엄 안심 100M', fee: 25300, bi: 0, opts: '기가 WiFi + 스마트홈 스피커:0', desc: ['최대 100M · 실속 있는 인터넷', 'GiGA WiFi 공유기 1대 + AI 스피커 기본 제공', '유해 사이트 · 악성코드 · 은닉 사이트 차단'] },
+            { sp: '200M', name: '프리미엄 안심 200M', fee: 28600, bi: 0, opts: '기가WiFi6 + 스마트홈 스피커:0', desc: ['최대 200M (하루 100GB 넘으면 그날만 100M)', '기가 WiFi6 공유기 1대 + AI 스피커 기본 제공', '유해 사이트 · 악성코드 차단'] },
+            { sp: '500M', name: '프리미엄 안심 500M', fee: 37400, bi: 1, opts: '기가WiFi6 2대:0, 기가WiFi6 + 스마트홈 스피커:0', desc: ['최대 500M (하루 150GB 넘으면 그날만 100M)', 'GiGA WiFi6 1대 + (추가) WiFi6 1대 또는 AI 스피커', 'PC 원격 진단 · 유해 사이트 차단'] },
+            { sp: '1G', name: '프리미엄 안심 1기가', fee: 42900, bi: 2, opts: '기가WiFi6 2대:0, 기가WiFi6 + 스마트홈 스피커:0', desc: ['최대 1G (하루 300GB 넘으면 그날만 100M)', 'GiGA WiFi6 1대 + (추가) WiFi6 1대 또는 AI 스피커', 'PC 원격 진단 · PC 추가 연결 · 유해 사이트 차단'] }
+          ] }
+        ],
+        smart: [
+          { id: 'lg-doorcam', name: '우리집 지킴이 도어캠', fee: 14300, desc: 'AI 움직임 감지 · 귀가 확인 · 택배 분실 예방 (도어캠 1대 + KB 도난/화재보험)' },
+          { id: 'lg-family', name: '우리집 돌봄이 Family (동글형 허브)', fee: 11000, desc: '자유 선택 기기 3종 (맘카 · clock+3 · 버튼봇 · 무드등 등)' },
+          { id: 'lg-kids', name: '우리집 돌봄이 Kids (동글형 허브)', fee: 12100, desc: '아이 돌봄 특화 · 슈퍼맘카 + KB 화재/가전가구 파손 보상보험' },
+          { id: 'lg-pet', name: '우리집 돌봄이 Pet (동글형 허브)', fee: 11000, desc: '반려동물 전용 기기 2개 선택 (맘카 · 정수기 · 펫토이 · 급식기 · 무드등)' },
+          { id: 'lg-easy2', name: '우리집 지킴이 Easy2+ (허브 + 맘카 일체형)', fee: 11000, desc: '침입 경보 + 신고 · 맘카 Easy2 + 도어센서 2개 + 동작감지센서' },
+          { id: 'lg-mamca', name: '슈퍼 맘카 추가 (분납)', fee: 7700, desc: '16배 줌 · QHD 홈 CCTV · Easy2+ 패키지와는 같이 안 돼요' }
+        ],
+        smartNote: '자사 인터넷 · 36개월 기준 · 부가세 포함',
         tv: [
-          { id: 'lgu-sil', name: 'U+tv 실속형', ch: 215, fee: 15400, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '기본 채널 구성' },
-          { id: 'lgu-basic', name: 'U+tv 기본형', ch: 221, fee: 16500, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '실속형 + 인기 채널' },
-          { id: 'lgu-high', name: 'U+tv 고급형', ch: 234, fee: 17600, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '234개 채널 · 프리미엄 클럽 혜택' },
-          { id: 'lgu-pre', name: 'U+tv 프리미엄', ch: 250, fee: 18700, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '매월 최신 영화 무료' },
-          { id: 'lgu-prep', name: 'U+tv 프리미엄 플러스', ch: 256, fee: 22000, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: 'UHD팩 포함 모든 채널' },
-          { id: 'lgu-bpass', name: 'U+tv 기본형 방송패스', ch: 221, fee: 22000, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '인기 드라마 · 예능 다시보기' },
-          { id: 'lgu-ppass', name: 'U+tv 프리미엄 방송패스', ch: 256, fee: 24200, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '지상파 · JTBC 인기 콘텐츠 무료' },
-          { id: 'lgu-pvod', name: 'U+tv 프리미엄 VOD', ch: 256, fee: 24200, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: 'VOD 쿠폰 제공' },
-          { id: 'lgu-uplay', name: 'U+tv 프리미엄 유플레이', ch: 256, fee: 26400, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '유플레이 모든 콘텐츠' },
-          { id: 'lgu-disney-std', name: 'U+tv 프리미엄 디즈니+ 스탠다드', ch: 256, fee: 28600, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '프리미엄 + 디즈니+ 스탠다드' },
-          { id: 'lgu-my', name: 'U+tv 프리미엄 내맘대로', ch: 256, fee: 29700, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '프리미엄 + 원하는 혜택 선택' },
-          { id: 'lgu-nf-hd', name: 'U+tv 프리미엄 넷플릭스 HD', ch: 256, fee: 32200, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '프리미엄 + 넷플릭스' },
-          { id: 'lgu-tving', name: 'U+tv 프리미엄 티빙', ch: 256, fee: 32200, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '프리미엄 + 티빙' },
-          { id: 'lgu-disney', name: 'U+tv 프리미엄 디즈니+', ch: 256, fee: 32600, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '프리미엄 + 디즈니+ (4대 동시 접속)' },
-          { id: 'lgu-nf-uhd', name: 'U+tv 프리미엄 넷플릭스 UHD', ch: 256, fee: 35700, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '프리미엄 + 넷플릭스 UHD (4대 동시 접속)' },
-          { id: 'lgu-tving-p', name: 'U+tv 프리미엄 티빙 플러스', ch: 256, fee: 35700, stbs: 'UHD4 셋톱박스:4400, U+tv 사운드바 블랙:6600, U+tv 사운드바 블랙2:8800, 고급형 (아날로그TV용):3300', desc: '프리미엄 + 티빙 4K' }
+          { id: 'lgu-sil', name: 'U+tv 실속형', ch: 217, fee: 15400, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400, 고급형:3300', desc: 'U+tv 고객이 자주 보는 217개 채널 · 아이들나라 (모바일) 기본 제공' },
+          { id: 'lgu-basic', name: 'U+tv 기본형', ch: 223, fee: 16500, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400, 고급형:3300', desc: '자주 보는 223개 채널 · 아이들나라 (모바일) 기본 제공' },
+          { id: 'lgu-high', name: 'U+tv 고급형', ch: 232, fee: 17600, stbs: 'U+tv 사운드바:6600, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400, 고급형:3300', desc: '인기 케이블 · 프리미엄 27개 채널 포함 232개 채널 · 아이들나라 (모바일) 기본 제공' },
+          { id: 'lgu-pre', name: 'U+tv 프리미엄', ch: 252, fee: 18700, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400, 고급형:3300', desc: '프리미엄 27개 + 해외 13개 채널 포함 252개 채널 · 아이들나라 (모바일) 기본 제공' },
+          { id: 'lgu-prep', name: 'U+tv 프리미엄 플러스', ch: 257, fee: 22000, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400, 고급형:3300', desc: '257개 채널 + UHD 팩 (UMAX · UHD Dream TV · SKY UHD 등 5개) · 아이들나라 (모바일) 기본 제공' },
+          { id: 'lgu-bpass', name: 'U+tv 기본형 방송패스', ch: 222, fee: 22000, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, 4K UHD4:4400, 4K UHD3:4400', desc: '222개 채널 + SBS/KBS/MBC/JTBC 드라마 · 예능 무제한' },
+          { id: 'lgu-ppass', name: 'U+tv 프리미엄 방송패스', ch: 257, fee: 24200, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, 4K UHD4:4400, 4K UHD3:4400', desc: '257개 채널 + SBS/KBS/MBC/JTBC 드라마 · 예능 무제한' },
+          { id: 'lgu-pvod', name: 'U+tv 프리미엄 VOD', ch: 257, fee: 24200, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400, 고급형:3300', desc: '매월 최신 영화 VIP 전용관 + 매월 VOD 5,500원 쿠폰 · 아이들나라 (모바일) 기본 제공', note: 'UHD3 셋톱이면 GFN 베이직 이용 가능' },
+          { id: 'lgu-disney-std', name: 'U+tv 프리미엄 디즈니+ 스탠다드', ch: 257, fee: 28600, stbs: 'U+tv 사운드바:3300, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400', desc: '257개 채널 + VIP 전용관 + 디즈니+ 스탠다드', note: '만 19세 이상 · 가입 후 디즈니+ 계정 등록 필수' },
+          { id: 'lgu-disney', name: 'U+tv 프리미엄 디즈니+', ch: 257, fee: 32600, stbs: 'U+tv 사운드바:3300, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400', desc: '257개 채널 + VIP 전용관 + 디즈니+ 프리미엄', note: '만 19세 이상 · 가입 후 디즈니+ 계정 등록 필수' },
+          { id: 'lgu-my', name: 'U+tv 프리미엄 내맘대로', ch: 257, fee: 29700, stbs: 'U+tv 사운드바:6600, U+tv 프리5 for iPad:20777, U+tv 프리5 SE:22214, U+tv 프리4 LE:15705, U+tv 프리4 SE:21083, U+tv 프리3 LE:12527, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400, 고급형:3300', desc: 'VIP 전용관 + 3가지 월정액 (유플레이 · VOD 16,500원 쿠폰 · 키즈패키지) 중 1개' },
+          { id: 'lgu-tving', name: 'U+tv 프리미엄 티빙', ch: 257, fee: 32200, stbs: 'U+tv 사운드바:6600, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400', desc: '모든 U+tv 채널 + 티빙 (2대 동시 시청)', note: '만 19세 이상' },
+          { id: 'lgu-tving-p', name: 'U+tv 프리미엄 티빙 플러스', ch: 257, fee: 35700, stbs: 'U+tv 사운드바:6600, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400', desc: '모든 U+tv 채널 + 티빙 (4대 동시 시청)', note: '만 19세 이상' },
+          { id: 'lgu-nf-hd', name: 'U+tv 프리미엄 넷플릭스 HD', ch: 257, fee: 32200, stbs: 'U+tv 사운드바:6600, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400', desc: '257개 채널 + 넷플릭스 스탠다드 (HD)', note: '만 19세 이상' },
+          { id: 'lgu-uplay', name: 'U+tv 프리미엄 유플레이', ch: 257, fee: 26400, stbs: 'U+tv 사운드바:6600, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400', desc: '유플레이 모든 콘텐츠' },
+          { id: 'lgu-nf-uhd', name: 'U+tv 프리미엄 넷플릭스 UHD', ch: 257, fee: 35700, stbs: 'U+tv 사운드바:6600, 크롬캐스트:2750, 4K UHD4:4400, 4K UHD3:4400', desc: '프리미엄 + 넷플릭스 UHD (4대 동시 접속)' }
         ],
         stb: 4400, wifi: [0, 0, 0], tel: 3300,
         bundleOff: [5500, 9900, 13200], bundleName: '참쉬운가족결합', mobileHint: '휴대폰 회선마다 2,200 ~ 8,800원'

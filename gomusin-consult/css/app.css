@@ -1140,3 +1140,20 @@ body.no-admin .adm-link { display: none; }
   .rec-t td:nth-child(5) { display: block !important; grid-row: 4; grid-column: 1; }
 }
 @media (max-width: 600px) { .rec-t tbody tr.st-bupyeong td:first-child, .rec-t tbody tr.st-ganseok td:first-child, .rec-t tbody tr.st-sungui td:first-child { box-shadow: none !important; } }
+
+/* 유선: 인터넷 상품 탭 · 와이파이 칸 · 설명 · 스마트홈 */
+.wprod{flex-wrap:wrap;height:auto;gap:4px}
+.wprod button{flex:1 1 auto;white-space:nowrap}
+.wp-note{padding:2px 16px 6px;color:#E11D48;font-weight:700;font-size:13px}
+.wopt{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.wopt button{flex:1 1 140px;min-height:48px;border:1.5px solid #E1E5EC;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:13.5px;color:#111827;padding:6px 8px}
+.wopt button small{font-weight:600;color:#6B7280}
+.wopt button.on{background:#111827;border-color:#111827;color:#fff}
+.wopt button.on small{color:#D1D5DB}
+.wp-desc{margin:0 16px 8px;padding:10px 12px;border:1px solid #EEF1F5;border-radius:10px;background:#FAFBFC;font-size:12.5px;color:#6B7280;line-height:1.55;display:flex;flex-direction:column;gap:2px}
+.sm-list{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.sm-it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:12px 14px;border:1.5px solid #E1E5EC;border-radius:12px;background:#fff}
+.sm-it b{font-size:15px;color:#1D3FBB}
+.sm-it span{font-weight:700;font-size:13.5px}
+.sm-it small{grid-column:1/-1;color:#6B7280;font-size:12.5px;line-height:1.5}
+.sm-it.on{border-color:#111827;box-shadow:inset 0 0 0 1px #111827;background:#F5F6F8}

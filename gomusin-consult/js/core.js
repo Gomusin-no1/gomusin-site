@@ -33,6 +33,7 @@
       });
       this.data.models.forEach(function (m) { if (m.code == null) { var d = (def.models || []).find(function (x) { return x.id === m.id; }); if (d && d.code) m.code = d.code; } });
       if (!this.data.wired || Array.isArray(this.data.wired)) this.data.wired = clone(def.wired);
+      if ((this.data.wiredVer || 1) < (def.wiredVer || 1)) { this.data.wired = clone(def.wired); this.data.wiredTvVer = def.wiredTvVer; this.data.wiredVer = def.wiredVer; }
       if ((this.data.wiredTvVer || 1) < (def.wiredTvVer || 1)) { ['kt', 'skt', 'lgu'].forEach(function (c) { if (self.data.wired[c] && def.wired[c]) { self.data.wired[c].tv = clone(def.wired[c].tv); self.data.wired[c].install = clone(def.wired[c].install); } }); this.data.wiredTvVer = def.wiredTvVer; }
       if ((this.data.planVer || 1) < (def.planVer || 1)) {
         var have = {}; this.data.plans.forEach(function (p) { have[p.id] = p; });
