@@ -1186,3 +1186,48 @@ body.no-admin .adm-link { display: none; }
 .ul-g.c .ul-k{color:#B45309}.ul-g.s .ul-k{color:#047857}.ul-g.t .ul-k{color:#6B7280}
 .ul-g ul{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#374151}
 .upd-log .ul-day{padding:10px 18px 12px}
+/* 결합 전 · 후 청구금액 */
+.vs.bill{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.vs.bill>div{border:1.5px solid #E1E5EC;border-radius:12px;padding:12px 14px;background:#fff;text-align:left}
+.vs.bill>div.aft{border-color:#E11D74}
+.vs.bill .lb{font-weight:800;font-size:15px;color:#111827;margin-bottom:6px}
+.vs.bill .lb small{display:block;font-size:11.5px;color:#E11D74;font-weight:600}
+.vs.bill .bl{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:#374151}
+.vs.bill .bl b{font-weight:700;color:#111827}
+.vs.bill .bl-t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #EEF1F5;margin-top:8px;padding-top:8px}
+.vs.bill .bl-t span{font-size:12px;color:#6B7280}
+.vs.bill .m{font-size:22px;font-weight:800;color:#E11D74}
+/* 할인 상세내역 */
+.dt{margin:12px 16px;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;background:#fff}
+.dt-t{display:inline-block;margin:10px 12px 4px;padding:4px 10px;background:#EEF2FF;color:#1D4ED8;font-weight:800;font-size:14px;border-radius:6px}
+.dt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;padding:8px 12px}
+.dt-c{border-top:2px solid #111827;padding-top:6px}
+.dt-h{font-weight:800;font-size:14px;text-align:center;margin-bottom:4px}
+.dt-n{font-size:12px;color:#6B7280;text-align:center;margin-bottom:4px;word-break:keep-all}
+.dt-r{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:2px 0}
+.dt-r.red{color:#E11D74}
+.dt-r.fin{border-top:1px solid #EEF1F5;margin-top:4px;padding-top:4px;font-weight:700}
+.dt-sum{text-align:right;padding:8px 14px 12px;color:#E11D74;font-weight:700;font-size:14px;border-top:1px solid #EEF1F5}
+.dt-sum b{font-size:16px;margin-left:6px}
+.dt-empty{padding:8px 14px;color:#6B7280;font-size:13px}
+/* 결합 창 */
+.fam-p{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #E5E7EB;border-radius:10px;font-size:15px}
+.fam-p b{color:#E11D74}
+.fam-s{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:10px;padding:14px;border:1px solid #E5E7EB;border-radius:10px}
+.fam-bn{font-weight:800;font-size:16px}
+.fam-a div{display:flex;justify-content:space-between;gap:10px;font-weight:700;padding:2px 0}
+.fam-tot{color:#E11D74;font-weight:800;font-size:16px}
+.fam-tot b{font-size:20px;margin-left:8px}
+.fam-m{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+.fam-note{color:#E11D74;font-size:12.5px}
+.fam-t{width:100%;border-collapse:collapse;font-size:14px}
+.fam-t th,.fam-t td{border-bottom:1px solid #EEF1F5;padding:8px 6px;text-align:center}
+.fam-t td .sel{width:100%;max-width:260px}
+.fam-t td.red{color:#E11D74;font-weight:700}
+.fam-t tr.as{background:#FFF1F7}
+.fam-x,.fam-as{border:0;background:none;color:#9CA3AF;font-size:15px;cursor:pointer;padding:0 2px}
+.fam-as{color:#E11D74}
+.fam-add{width:100%;margin-top:8px}
+.fam-y{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-weight:700;font-size:14px}
+.fam-y div{border:1px solid #E5E7EB;border-radius:10px;padding:10px;text-align:center}
+@media (max-width:760px){.fam-s{grid-template-columns:1fr}.fam-y{grid-template-columns:1fr}.vs.bill .m{font-size:18px}.fam-t{font-size:12.5px}}
