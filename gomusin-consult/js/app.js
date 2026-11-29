@@ -1229,6 +1229,9 @@
     var stbs = tv ? stbList(tv, w) : [], stbSel = tv ? (stbs[W.stb] || stbs[0] || null) : null;
     var pr = wProd(w), bi = pr ? n0(pr.it.bi) : sp;
     var inet = pr ? n0(pr.it.fee) : n0(w.fees[sp]), tvFee = tv ? (tv.fee != null ? n0(tv.fee) : n0((tv.fees || [])[sp])) : 0, stb = stbSel ? n0(stbSel.fee) : 0;
+    /* 인터넷 + TV 함께 가입 할인 (LG U+: 인터넷 5,500 · TV 2,200) */
+    var combo = tv && w.tvCombo ? w.tvCombo : null, comboInet = combo ? Math.min(inet, n0(combo.inet)) : 0, comboTv = combo ? Math.min(tvFee, n0(combo.tv)) : 0;
+    inet -= comboInet; tvFee -= comboTv;
     var wifi = pr ? (pr.o ? n0(pr.o.fee) : 0) : W.wifi ? n0(w.wifi[sp]) : 0;
     var ph = (w.phones || []).find(function (x) { return x.id === W.ph; }) || null, tel = w.phones ? (ph ? n0(ph.fee) + (W.phd && ph.dev ? n0(ph.dev) : 0) : 0) : W.tel ? n0(w.tel) : 0;
     var telName = w.phones ? (ph ? ph.kind + ' ' + ph.name : '') : W.tel ? '인터넷 전화' : '';
@@ -1241,11 +1244,12 @@
     var inetName = pr ? pr.it.name + (pr.o ? ' (' + pr.o.name + ')' : '') : w.inet[sp];
     var mob = W.addMobile && S.wireless ? G.calc(S.wireless).monthly : 0;
     var ins = w.install || { inet: [0, 0], tv: [0, 0] }, insT = function (d) { return n0(ins.inet[d]) + (tv ? n0(ins.tv[d]) : 0); };
-    return { w: w, pr: pr, bi: bi, inetName: inetName, ph: ph, telName: telName, sm: sm, smart: smart, smartOnce: smartOnce, cd: cd, cardOff: cardOff, ins: ins, install: [insT(0), insT(1)], tv: tv, stbSel: stbSel, noB: noB, inet: inet, tvFee: tvFee, stb: stb, wifi: wifi, tel: tel, before: before, inetOff: inetOff, mobOff: mobOff, after: after, mob: mob };
+    return { w: w, pr: pr, bi: bi, inetName: inetName, ph: ph, telName: telName, sm: sm, smart: smart, smartOnce: smartOnce, cd: cd, cardOff: cardOff, ins: ins, install: [insT(0), insT(1)], tv: tv, stbSel: stbSel, combo: combo, comboInet: comboInet, comboTv: comboTv, noB: noB, inet: inet, tvFee: tvFee, stb: stb, wifi: wifi, tel: tel, before: before, inetOff: inetOff, mobOff: mobOff, after: after, mob: mob };
   }
   function renderWired() {
     if (!W) W = { carrier: 'kt', speed: 1, tv: '', stb: 0, day: 0, wifi: true, tel: false, bundle: true, mobileOff: 0, gift: 0, addMobile: false };
     if (W.sp == null) W.sp = SPEEDS[W.speed] || '500M'; if (!W.sm) W.sm = []; if (W.po == null) W.po = 0; if (W.ph == null) W.ph = ''; if (W.card == null) W.card = '';
+    W.mobileOff = 0; W.gift = 0; /* 휴대폰 할인 합계 · 사은품 칸은 뺌 (2026-11-29 직원 요청) */
     var D = DB.data, x = wcalc(), w = x.w;
     var h = '<div class="page-h"><h1>인터넷 · TV 상담</h1><div class="sub">3년 약정 · 부가세 포함 · 한 달 요금이에요.</div></div>';
     h += '<div class="card car-row">' + ['kt', 'skt', 'lgu'].map(function (c) { return '<button data-w="carrier" data-v="' + c + '" class="car-b c-' + c + (W.carrier === c ? ' on' : '') + '">' + esc(D.wired[c].name) + '</button>'; }).join('') + '</div>';
@@ -1256,9 +1260,9 @@
       h += '<div class="cnote l wp-note">※ ' + esc(x.pr.P.note || '') + '</div>';
       h += '<div class="wbar"><div class="wbar-k">인터넷 속도 <small>' + esc(x.pr.it.name) + '</small></div><div class="wtabs sp">' + x.pr.P.items.map(function (it) { return '<button data-w="sp" data-v="' + esc(it.sp) + '" class="' + (x.pr.it.sp === it.sp ? 'on' : '') + '">' + esc(it.sp) + '<small>' + num(it.fee) + '원</small></button>'; }).join('') + '</div></div>';
     } else h += row('인터넷 속도', '<div class="seg sm">' + SPEEDS.map(function (s, i) { return '<button data-w="speed" data-v="' + i + '" class="' + (W.speed === i ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div>', '', '<small>' + esc(w.inet[W.speed]) + '</small>');
-    h += row('인터넷 요금', '<span class="num">' + won(x.inet) + '</span>');
+    h += row('인터넷 요금', '<span class="num">' + won(x.inet) + '</span>', '', x.comboInet ? '<small>TV 함께 ' + minus(x.comboInet) + '</small>' : '');
     h += row('TV', '<button class="sel selbtn" data-act="pickTV">' + (x.tv ? esc(tvLabel(x.tv)) : 'TV 안 함 (눌러서 선택)') + '</button>');
-    if (x.tv) h += row('TV 요금', '<span class="num">' + won(x.tvFee) + '</span>');
+    if (x.tv) h += row('TV 요금', '<span class="num">' + won(x.tvFee) + '</span>', '', x.comboTv ? '<small>인터넷 함께 ' + minus(x.comboTv) + '</small>' : '');
     if (x.tv) h += row('셋톱박스', '<span class="num">' + won(x.stb) + '</span>', '', '<small>' + esc(x.stbSel ? x.stbSel.name : '') + '</small>');
     if (x.noB) h += '<div class="cnote l" style="padding:4px 16px;color:var(--red)">이 TV 요금제는 결합 할인이 안 돼요.</div>';
     if (x.pr) {
@@ -1277,8 +1281,6 @@
     var bn = w.bundles ? (w.bundles.find(function (b) { return b.name === W.bn; }) || w.bundles[0]) : null;
     h += row('휴대폰 결합', '<label class="chk"><input type="checkbox" data-wk="bundle"' + (W.bundle ? ' checked' : '') + '>' + (bn ? '결합' : esc(w.bundleName)) + '</label>' + (bn && W.bundle ? '<select class="sel" data-wk="bn" style="margin-left:8px;max-width:220px">' + w.bundles.map(function (b) { return '<option' + (b === bn ? ' selected' : '') + '>' + esc(b.name) + '</option>'; }).join('') + '</select>' : ''), '', '<small>인터넷 -' + num(w.bundleOff[x.bi]) + '원</small>');
     if (bn && W.bundle) h += '<div class="wp-desc"><span>▶ ' + esc(bn.desc) + '</span></div>';
-    if (W.bundle) h += row('휴대폰 할인 합계', '<input class="in manual" inputmode="numeric" data-wk="mobileOff" value="' + (W.mobileOff ? num(W.mobileOff) : '') + '" placeholder="0">', '', '<small>' + esc(w.mobileHint) + '</small>');
-    h += row('사은품 (현금)', '<input class="in manual" inputmode="numeric" data-wk="gift" value="' + (W.gift ? num(W.gift) : '') + '" placeholder="0">', '', '<small>직접 입력</small>');
     h += row('휴대폰 상담 더하기', '<label class="chk"><input type="checkbox" data-wk="addMobile"' + (W.addMobile ? ' checked' : '') + '>휴대폰 상담 금액 포함</label>');
     h += '</div></section>';
     h += '<section class="card"><div class="card-h"><span class="badge t">=</span><h2>결합 전 · 후</h2></div>';
