@@ -144,7 +144,7 @@
       var L = ((window.DEFAULT_DATA || {}).updateLog || []).slice(0, 3);
       if (!L.length) return '';
       function li(arr, cls, lab) { return arr && arr.length ? '<div class="ul-g ' + cls + '"><div class="ul-k">' + lab + '</div><ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : ''; }
-      return '<section class="card upd-log"><div class="card-h"><h2>매일 낮 12시 자료 업데이트</h2></div>' + L.map(function (e, i) {
+      return '<section class="card upd-log"><div class="card-h"><h2>매일 낮 12시 자료 업데이트</h2><button class="btn sm" data-act="dailyPop" style="margin-left:auto">변동사항 크게 보기</button></div>' + L.map(function (e, i) {
         return '<details class="ul-day"' + (i === 0 ? ' open' : '') + '><summary><b>' + esc(e.date) + '</b> ' + esc(e.time || '12:00') + (e.changed && e.changed.length ? ' <span class="ul-n">바뀐 것 ' + e.changed.length + '건</span>' : ' <span class="ul-n z">변동 없음</span>') + '</summary>' +
           li(e.changed, 'c', '바뀐 것') + li(e.same, 's', '확인했고 그대로') + li(e.todo, 't', '아직 확인 못 한 것') + '</details>';
       }).join('') + '</section>';
@@ -1223,6 +1223,33 @@
     });
   }
 
+  /* 로그인 후 오늘의 변동사항 팝업 · '오늘 하루 보지 않기' */
+  function dailyPopup(force) {
+    var L = ((window.DEFAULT_DATA || {}).updateLog || [])[0]; if (!L) return;
+    var key = 'gms_pop_hide', ss = 'gms_pop_seen_' + L.date;
+    if (!force) {
+      try { if (localStorage.getItem(key) === kstDate()) return; if (sessionStorage.getItem(ss)) return; sessionStorage.setItem(ss, '1'); } catch (e) {}
+      if ($('#modal')) return;
+    }
+    var d = String(L.date).split('-');
+    var rows = (L.popup || []).map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="l">' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="num">' + (typeof r[3] === 'number' ? num(r[3]) + '원' : esc(r[3])) + '</td><td>' + esc(r[4]) + '</td><td class="num">' + esc(r[5]) + '</td></tr>'; }).join('');
+    var body = '<div class="dpop">' +
+      '<div class="dpop-top"><label class="chk"><input type="checkbox" data-dphide> 오늘 하루 보지 않기</label></div>' +
+      '<div class="dpop-h"><div class="dpop-d">' + d[0] + '년 ' + Number(d[1]) + '월 ' + Number(d[2]) + '일</div><div class="dpop-t">변동사항</div></div>' +
+      '<div class="dpop-n">매일 낮 12시에 통신사 공식 자료로 확인해 바꿔요. 아래 내용을 보고 상담해 주세요.</div>' +
+      (rows ? '<div class="dpop-w"><table class="dpop-tb"><thead><tr><th>통신사</th><th>기기명 (모델)</th><th>변동사항</th><th>출고가</th><th>요금제 기준</th><th>지원금</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
+      ((L.changed || []).length ? '<div class="dpop-g"><b>바뀐 것</b><ul>' + L.changed.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '<div class="dpop-g"><b>오늘 변동 없음</b></div>') +
+      ((L.todo || []).length ? '<div class="dpop-g t"><b>아직 확인 못 한 것</b><ul>' + L.todo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<div class="tvp-foot"><button class="btn pri" data-dpok style="grid-column:1/-1">확인</button></div></div>';
+    var md = modal('오늘의 변동사항', body, { size: 'tvp-modal' });
+    md.addEventListener('click', function (e) {
+      if (e.target.closest('[data-dpok]') || e.target.hasAttribute('data-close')) {
+        var hide = $('[data-dphide]', md); try { if (hide && hide.checked) localStorage.setItem(key, kstDate()); } catch (er) {}
+        closeModal();
+      }
+    }, true);
+    function kstDate() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  }
   /* 유선 · 모바일 할인 상세내역 */
   function wDetail(x) {
     var bn = x.fm.on ? x.fm.name : '결합';
@@ -1805,6 +1832,7 @@
       else if (act === 'pickTV') pickTV();
       else if (act === 'pickSmart') pickSmart();
       else if (act === 'pickFam') pickFam();
+      else if (act === 'dailyPop') dailyPopup(true);
       else if (act === 'pickBundle') pickBundleBig();
       else if (act === 'pickCard') pickCardKind('card');
       else if (act === 'pickLight') pickCardKind('light');
@@ -1873,6 +1901,7 @@
     if (ME && ME.s && ME.s !== 'all' && DB.data.stores.some(function (x) { return x.id === ME.s; })) { DB.prefs.store = ME.s; DB.savePrefs(); document.body.classList.add('st-lock'); var se = document.getElementById('store'); if (se) se.disabled = true; }
     if (ME && ME.r !== 'admin') document.body.classList.add('no-admin');
     loadDraft(); bind(); render();
+    setTimeout(dailyPopup, 400);
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
     var lastChk = Date.now();
     function chkNew() {

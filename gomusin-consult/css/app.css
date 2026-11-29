@@ -1231,3 +1231,21 @@ body.no-admin .adm-link { display: none; }
 .fam-y{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-weight:700;font-size:14px}
 .fam-y div{border:1px solid #E5E7EB;border-radius:10px;padding:10px;text-align:center}
 @media (max-width:760px){.fam-s{grid-template-columns:1fr}.fam-y{grid-template-columns:1fr}.vs.bill .m{font-size:18px}.fam-t{font-size:12.5px}}
+/* 오늘의 변동사항 팝업 */
+.dpop-top{display:flex;justify-content:flex-start;padding:4px 0 10px;border-bottom:1px solid #EEF1F5}
+.dpop-h{padding:14px 0 6px}
+.dpop-d{font-size:30px;font-weight:900;color:#111827;line-height:1.15}
+.dpop-t{font-size:34px;font-weight:900;color:#1D7FD8;line-height:1.15}
+.dpop-n{background:#F3F4F6;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#374151;margin:8px 0 12px}
+.dpop-w{overflow-x:auto}
+.dpop-tb{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.dpop-tb th{background:#333;color:#fff;padding:10px 6px;font-weight:700;border-right:1px solid #555}
+.dpop-tb td{padding:9px 6px;border-bottom:1px solid #E5E7EB;text-align:center}
+.dpop-tb td.l{text-align:left}
+.dpop-g{margin-top:12px;font-size:14px}
+.dpop-g b{color:#B45309}
+.dpop-g.t b{color:#6B7280}
+.dpop-g ul{margin:4px 0 0;padding-left:20px;line-height:1.55}
+@media (max-width:760px){.dpop-d{font-size:22px}.dpop-t{font-size:26px}}
+
+.dpop{display:block;overflow-y:auto;padding:0 18px 16px;min-height:0;flex:1}
