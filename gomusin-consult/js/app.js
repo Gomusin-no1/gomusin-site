@@ -199,6 +199,7 @@
     var def = window.DEFAULT_DATA || {}, pl = pid && DB.plan(pid);
     if (pl && ((def.planSub || {})[cid])) {
       var ps = DB.planSub(did, cid, pl);
+      if (ps === null && ((def.planSubNote || {})[cid] || {})[did]) return def.planSubNote[cid][did];
       if (ps === null) return (def.planSubSrc || {})[cid] ? '이 요금제로는 공식몰 목록에 없음 (' + def.planSubSrc[cid] + ')' : '확인 못 함';
       if (ps !== undefined) return '';
       var a0 = (DB.data.subsidy[did] || {})[cid], dv0 = ((def.subsidy || {})[did] || {})[cid];
