@@ -1174,3 +1174,15 @@ body.no-admin .adm-link { display: none; }
 .wtabs{overflow:hidden}
 .wtabs button{flex:1 1 0;min-width:0;white-space:normal;word-break:keep-all;line-height:1.25;text-align:center;padding:6px 4px;font-size:13.5px}
 @media (max-width:760px){.wtabs button{font-size:12px;padding:6px 2px}.wtabs button small{font-size:10.5px}}
+/* 매일 업데이트 내용 */
+.upd-log{margin-top:16px}
+.ul-day{border-top:1px solid #EEF1F5;padding:10px 0}
+.ul-day:first-of-type{border-top:0}
+.ul-day summary{cursor:pointer;font-size:15px;color:#111827;list-style-position:outside}
+.ul-n{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:700}
+.ul-n.z{background:#E5E7EB;color:#374151}
+.ul-g{margin-top:8px}
+.ul-k{font-size:13px;font-weight:700;margin-bottom:2px}
+.ul-g.c .ul-k{color:#B45309}.ul-g.s .ul-k{color:#047857}.ul-g.t .ul-k{color:#6B7280}
+.ul-g ul{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#374151}
+.upd-log .ul-day{padding:10px 18px 12px}

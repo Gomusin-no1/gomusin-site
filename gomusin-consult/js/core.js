@@ -238,7 +238,9 @@
     var bAuto = bundle ? bundleAuto(bundle, s, fee, afterSelect) : null;
     var bundleOff = bundle ? Math.min(afterSelect, bAuto ? bAuto.amt : pos(s.bundleAmt)) : 0;
     var welfare = (D.welfare || []).find(function (x) { return x.id === s.welfare; });
-    var welOff = welfareOff(welfare, Math.max(0, afterSelect - bundleOff));
+    /* 복지 할인 기준 금액: 장애 · 유공자는 선택약정 전 월정액(결합 할인 뒤)의 35%, 차상위 · 수급자는 선택약정 전 월정액, 기초연금은 다른 할인 뒤 금액 */
+    var welBase = !welfare ? 0 : welfare.base === 'after' ? afterSelect - bundleOff : welfare.base === 'fee' ? fee : fee - bundleOff;
+    var welOff = Math.min(Math.max(0, afterSelect - bundleOff), welfareOff(welfare, Math.max(0, welBase)));
     var mil = (D.military || {})[s.carrier] || {}, milRate = n0(mil.rate || D.militaryRate || 20);
     var milOff = s.military ? Math.min(Math.max(0, afterSelect - bundleOff - welOff), Math.round((fee * milRate) / 100 / 10) * 10) : 0;
     var famD = s.fam ? (((D.famDisc || {})[s.carrier]) || []).find(function (x) { return x.id === s.fam; }) : null;

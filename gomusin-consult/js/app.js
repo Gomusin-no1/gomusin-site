@@ -138,7 +138,17 @@
     if (!isApp()) h += '<section class="card inst-card"><div class="card-h"><h2>앱으로 설치</h2></div><p class="inst-p">휴대폰 · PC 바탕화면에 아이콘을 만들어 두면 앱처럼 바로 열려요. 인터넷이 잠깐 끊겨도 열려요.</p><button class="btn pri inst-btn" data-act="install">앱 설치하기</button></section>';
     h += '<section class="card"><div class="card-h"><h2>바로 가기</h2></div><div class="quick"><a class="btn" href="#/records">신규 가입 목록</a><a class="btn" href="#/used">중고폰</a></div><div style="margin-top:14px;text-align:right"><a href="#/admin" class="adm-link" style="font-size:12px;color:#9AA3B5;text-decoration:none">사장님 메뉴</a>' + (window.GMS_ME ? ' <span style="font-size:12px;color:#9AA3B5">· ' + esc(window.GMS_ME.n) + ' · <a href="/__logout" style="color:#9AA3B5">로그아웃</a></span>' : '') + '</div></section>';
     h += '</div>';
+    h += updLog();
     app.innerHTML = '<div class="wrap">' + h + '</div>';
+    function updLog() {
+      var L = ((window.DEFAULT_DATA || {}).updateLog || []).slice(0, 3);
+      if (!L.length) return '';
+      function li(arr, cls, lab) { return arr && arr.length ? '<div class="ul-g ' + cls + '"><div class="ul-k">' + lab + '</div><ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : ''; }
+      return '<section class="card upd-log"><div class="card-h"><h2>매일 낮 12시 자료 업데이트</h2></div>' + L.map(function (e, i) {
+        return '<details class="ul-day"' + (i === 0 ? ' open' : '') + '><summary><b>' + esc(e.date) + '</b> ' + esc(e.time || '12:00') + (e.changed && e.changed.length ? ' <span class="ul-n">바뀐 것 ' + e.changed.length + '건</span>' : ' <span class="ul-n z">변동 없음</span>') + '</summary>' +
+          li(e.changed, 'c', '바뀐 것') + li(e.same, 's', '확인했고 그대로') + li(e.todo, 't', '아직 확인 못 한 것') + '</details>';
+      }).join('') + '</section>';
+    }
     function tile(href, k, t, s1, s2) { return '<a class="tile t-' + k + '" href="' + href + '"><div class="ic">' + icon(k) + '</div><div class="tt">' + t + '</div><div class="s1">' + s1 + '</div><div class="s2">' + s2 + '</div><div class="go">시작하기 →</div></a>'; }
   }
   function icon(k) {
