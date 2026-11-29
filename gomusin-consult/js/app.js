@@ -194,6 +194,15 @@
   function modelsFor(m, cid) {
     return DB.data.models.filter(function (x) { return !x.only || x.only === cid || m === 'mvno' && !x.only; });
   }
+  /* 공식 출처에서 확인 못 한 공통지원금: 0원으로 보이지 않게 "확인 못 함"으로 표시 (사장님 기준 2026-11-29) */
+  function subUnk(did, cid, tier) {
+    var u = (((window.DEFAULT_DATA || {}).subUnknown || {})[did] || {})[cid]; if (!u) return '';
+    if (tier && u.tiers && u.tiers.indexOf(n0(tier)) < 0) return '';
+    var a = (DB.data.subsidy[did] || {})[cid] || [];
+    if (tier ? n0(a[tier - 1]) > 0 : a.some(function (v) { return n0(v) > 0; }) && !u.tiers) return '';
+    return u.why || '확인 못 함';
+  }
+  function modelUnk(mid, cid) { var sk = DB.skus(mid); return sk.length && sk.every(function (d) { return subUnk(d.id, cid) && !(((DB.data.subsidy[d.id] || {})[cid] || []).some(function (v) { return n0(v) > 0; })); }); }
   function maxSubsidy(mid, cid) {
     var best = 0;
     DB.skus(mid).forEach(function (d) { var a = (DB.data.subsidy[d.id] || {})[cid]; if (a) best = Math.max(best, Math.max.apply(null, a.map(n0))); });
@@ -250,12 +259,12 @@
       var cols = DB.colors(x), sk = DB.skus(x.id), lo = sk.length ? Math.min.apply(null, sk.map(function (d) { return d.price; })) : 0;
       var sub = m === 'mvno' ? 0 : maxSubsidy(x.id, cid), sp = x.specs || {};
       var line = x.special ? (sp.note || '') : [sp.display && sp.display.split(' · ')[0], sp.cpu, sp.battery].filter(Boolean).join(' · ');
-      var isNew = x.release >= '2026-08';
+      var isNew = x.isNew || x.release >= '2026-08';
       return '<div class="mcard"><a href="#/' + root + '/' + cid + '/' + x.id + '" class="mlink"><div class="mimg">' + phoneSVG(x, cols[0] && cols[0].hex, x.form === 'fold' ? 120 : 64) + '</div>' +
         '<div class="mtags">' + (isNew ? '<span class="tag">신제품</span>' : '') + (x.only ? '<span class="tag k">' + esc(DB.carrier(x.only).name) + ' 전용</span>' : '') + '</div>' +
         '<div class="mn">' + esc(x.name) + '</div>' +
         (x.special ? '' : '<div class="mp num">출고가 ' + num(lo) + '원' + (sk.length > 1 ? '~' : '') + '</div>') +
-        (sub ? '<div class="msub num">공통지원금 최대 ' + num(sub) + '원</div>' : '') +
+        (m !== 'mvno' && !x.special && modelUnk(x.id, cid) ? '<div class="msub unk">공통지원금 확인 못 함</div>' : sub ? '<div class="msub num">공통지원금 최대 ' + num(sub) + '원</div>' : '') +
         '<div class="ms">' + esc(line) + '</div>' +
         (cols.length ? '<div class="dots">' + cols.map(function (c) { return '<i style="background:' + esc(c.hex) + '" title="' + esc(c.name) + '"></i>'; }).join('') + '<span>' + cols.length + '색</span></div>' : '') +
         '</a><button class="fav' + (fav.indexOf(x.id) >= 0 ? ' on' : '') + '" data-fav="' + x.id + '" aria-label="즐겨찾기">★</button></div>';
@@ -290,7 +299,7 @@
     h += '<div class="ginfo"><div class="mk">' + esc(md.maker) + (md.release ? ' · ' + esc(md.release) + ' 출시' : '') + (md.only ? ' · <b>' + esc(DB.carrier(md.only).name) + ' 전용</b>' : '') + '</div><h2>' + esc(md.name) + '</h2>';
     if (!special) {
       h += '<div class="lb">저장 용량</div><div class="caps">' + sk.map(function (d) { return '<button data-cap="' + d.id + '" class="' + (d.id === s.device ? 'on' : '') + '"><b>' + esc(d.cap) + '</b><span class="num">' + num(d.price) + '원</span></button>'; }).join('') + '</div>';
-      h += '<div class="gprice"><span>출고가</span><b class="num">' + won(r.price) + '</b>' + (!mv ? '<span class="gsub num">공통지원금 ' + (r.plan ? esc(r.plan.name) + ' 기준 ' : '') + num(DB.subsidy(s.device, cid, s.plan)) + '원</span>' : '') + '</div>';
+      h += '<div class="gprice"><span>출고가</span><b class="num">' + won(r.price) + '</b>' + (!mv ? (subUnk(s.device, cid, r.plan && r.plan.tier) ? '<span class="gsub unk" title="' + esc(subUnk(s.device, cid, r.plan && r.plan.tier)) + '">공통지원금 확인 못 함</span>' : '<span class="gsub num">공통지원금 ' + (r.plan ? esc(r.plan.name) + ' 기준 ' : '') + num(DB.subsidy(s.device, cid, s.plan)) + '원</span>') : '') + '</div>';
       if (md.priceNote) h += '<div class="cnote l">' + esc(md.priceNote) + '</div>';
     }
     h += '<table class="spec-t">' + SPEC_L.filter(function (x) { return sp[x[0]]; }).map(function (x) { return '<tr><th>' + x[1] + '</th><td>' + esc(sp[x[0]]) + '</td></tr>'; }).join('') + (dev && dev.cap ? '<tr><th>저장 공간</th><td>' + esc(dev.cap) + '</td></tr>' : '') + '</table>';
@@ -375,7 +384,7 @@
           '<div class="r num b">' + (x.special ? '-' : num(d.price)) + '</div>' +
           '<div class="hide-s dp-plan">' + (plan ? esc(plan.name) : '-') + '</div>' +
           '<div class="r dp-sub num">' + (mv || x.special ? (selM ? '<span>선약 <b class="pink">' + num(selM * 24) + '원</b></span>' : '-') :
-            '<span>공통 <b class="blue">' + (r.sub ? num(r.sub) + '원' : '0원') + '</b></span><span>선약 <b class="pink">' + num(selM * 24) + '원</b></span><small>(월 ' + num(selM) + '원)</small>') + '</div>' +
+            (!r.sub && !r.m.special && subUnk(r.d.id, cid, (DB.plan(s.plan) || {}).tier) ? '<span>공통 <b class="unk">확인 못 함</b></span>' : '<span>공통 <b class="blue">' + (r.sub ? num(r.sub) + '원' : '0원') + '</b></span>') + '<span>선약 <b class="pink">' + num(selM * 24) + '원</b></span><small>(월 ' + num(selM) + '원)</small>') + '</div>' +
           '<div class="c"><button class="dp-spec' + (openSpec === d.id ? ' on' : '') + '" data-spec="' + d.id + '" aria-label="스펙 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div></div>';
         if (openSpec === d.id) h += '<div class="dp-specs">' + SPEC_L.filter(function (k) { return sp[k[0]]; }).map(function (k) { return '<div><span>' + k[1] + '</span><b>' + esc(sp[k[0]]) + '</b></div>'; }).join('') + '</div>';
         return h;
@@ -450,7 +459,7 @@
     h += '<section class="card"><div class="card-h"><span class="badge a">A</span><h2>단말기 할부</h2></div><div class="rows">';
     h += row('가입 유형', '<div class="seg sm">' + JOIN.map(function (j) { return '<button data-set="join" data-v="' + j[0] + '" class="' + (s.join === j[0] ? 'on' : '') + '">' + j[1] + '</button>'; }).join('') + '</div>');
     h += row(used ? '판매가' : '출고가', '<span class="num" data-o="price">' + won(r.price) + '</span>', '', used ? '' : '<small>자동</small>');
-    if (!used && !mv && r.subMode !== 'select') h += row('공통지원금', '<span class="num" data-o="common">' + minus(r.common) + '</span>', 'minus', '<small>' + (r.subMode === 'select' ? '선택약정 중' : '자동') + '</small>');
+    if (!used && !mv && r.subMode !== 'select') h += row('공통지원금', '<span class="num" data-o="common">' + minus(r.common) + '</span>', 'minus', subUnk(s.device, s.carrier, (DB.plan(s.plan) || {}).tier) ? '<small class="unk" title="' + esc(subUnk(s.device, s.carrier, (DB.plan(s.plan) || {}).tier)) + '">확인 못 함 · 0원으로 계산</small>' : '<small>' + (r.subMode === 'select' ? '선택약정 중' : '자동') + '</small>');
     if (!used && !mv) h += row('추가지원금', numIn('extra', s.extra, true), '', '<small>직접 입력</small>');
     if (!used && !mv) h += row('프리미엄패스', '<select class="sel' + (s.pass ? ' w-s' : '') + '" data-k="pass"><option value="">미적용</option>' + passes.map(function (p) { return opt(p.id, p.name, s.pass); }).join('') + '</select>' + (s.pass ? numIn('passAmt', s.passAmt, true, 'w-s') : ''), '', '<small>24개월 약정</small>', true, !!s.pass);
     h += row('중고폰 할인', numIn('usedOff', s.usedOff, true), '', '<small>쓰던 폰 반납</small>', true, s.usedOff > 0);
@@ -710,7 +719,7 @@
       var ps = all.filter(function (p) { return n0(p.tier) === t; }), fees = ps.map(function (p) { return p.fee; });
       var range = fees.length ? num(Math.min.apply(null, fees)) + ' ~ ' + num(Math.max.apply(null, fees)) + '원' : '-';
       var cur = DB.plan(s.plan), on = cur && n0(cur.tier) === t;
-      return '<tr class="' + (on ? 'on' : '') + '"><td><b>' + t + '구간</b>' + (on ? ' <span class="ao-b fit">지금 요금제</span>' : '') + '</td><td class="num">' + range + '</td><td class="num">' + ps.length + '개</td><td class="r num b">' + (dev ? num(n0(arr[t - 1])) + '원' : '-') + '</td></tr>';
+      return '<tr class="' + (on ? 'on' : '') + '"><td><b>' + t + '구간</b>' + (on ? ' <span class="ao-b fit">지금 요금제</span>' : '') + '</td><td class="num">' + range + '</td><td class="num">' + ps.length + '개</td><td class="r num b">' + (dev ? (subUnk(dev.id, s.carrier, t) ? '<span class="unk">확인 못 함</span>' : num(n0(arr[t - 1])) + '원') : '-') + '</td></tr>';
     }).join('');
     var h = '<div class="ins-info">' + esc(car.name || '') + (dev ? ' · ' + esc(dev.name) : ' · 단말기를 고르면 금액이 보여요') + ' · 공통지원금은 요금제 구간에 따라 달라요</div><div class="ins-body"><table class="ins-t"><thead><tr><th>구간</th><th>월정액 범위</th><th>요금제 수</th><th class="r">공통지원금</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="modal-f"><span class="ao-sum" style="font-weight:600;color:var(--sub)">구간 기준: 1구간 85,000원↑ · 2구간 68,000원↑ · 3구간 55,000원↑ · 4구간 47,000원↑ · 5구간 그 아래</span></div>';
