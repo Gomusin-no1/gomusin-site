@@ -1105,8 +1105,11 @@
     /* 기본: 우리 서버(로그인 확인)가 대신 보내요 → 매장 기기에 열쇠를 넣을 필요 없음. 기기에 열쇠를 넣었으면 그걸로 바로 보내요. */
     var req = k ? fetch(TM_URL, { method: 'POST', credentials: 'omit', headers: { 'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       : fetch('/__tm', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    req.then(function (r) { if (!k && r.status === 503) return 'skip'; if (!r.ok) throw new Error(r.status); rec.tmAt = G.nowStr(); DB.saveRecords(); toast('트러스트맵으로 보냈어요'); })
-      .catch(function () { if (location.protocol === 'https:') toast('트러스트맵 전송 실패(저장은 됨)'); });
+    req.then(function (r) {
+      if (!k && r.status === 503) { toast('트러스트맵 열쇠가 아직 서버에 없어요 (저장은 됨)'); return; }
+      if (r.ok) { rec.tmAt = G.nowStr(); DB.saveRecords(); toast('트러스트맵으로 보냈어요'); return; }
+      return r.json().catch(function () { return {}; }).then(function (j) { var c = (j && j.status) || r.status; toast('트러스트맵 전송 실패(저장은 됨) · 코드 ' + c + (c === 401 ? ' 열쇠가 맞지 않아요' : c === 400 ? ' 매장 이름 확인 필요' : c === 404 ? ' 받는 주소 확인 필요' : '')); });
+    }).catch(function () { if (location.protocol === 'https:') toast('트러스트맵 전송 실패(저장은 됨) · 연결 안 됨'); });
   }
   function doSave() {
     /* 상담 저장: 고객 정보 창 없이 바로 저장하고, 공통지원금이면 요금제 변경 안내를 바로 띄워요 */
