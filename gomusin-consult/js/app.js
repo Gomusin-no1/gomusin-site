@@ -1128,9 +1128,35 @@
   /* 트러스트맵으로 보내기 (연결 열쇠가 이 기기에 있을 때만 · 고객 이름 · 번호 · 메모는 절대 안 보냄) */
   var TM_KEY = 'gms-tm-key', TM_URL = 'https://trustflow.co.kr/intake/api/records';
   function tmKey() { try { return localStorage.getItem(TM_KEY) || ''; } catch (e) { return ''; } }
-  function tmSend(rec, kind, model, color) {
+  /* 트러스트맵 개통접수용 상담 내용 (개인정보 없음 · 모르는 값은 0이 아니라 null) */
+  function tmDetail(s, r) {
+    var def = window.DEFAULT_DATA || {}, cid = s.carrier, did = s.device, pl = r.plan;
+    var unk = !!(r.dev && r.subMode === 'common' && subUnk(did, cid, pl && pl.tier, s.plan));
+    var src = null, at = null;
+    if (r.dev && r.subMode === 'common' && !unk) {
+      var ex = (def.planSubExtra || []).find(function (x) { return x.c === cid && x.did === did && pl && x.plan === pl.name; });
+      var ps = pl ? DB.planSub(did, cid, pl) : undefined;
+      if (ex) { src = '몽키'; at = ex.at || null; }
+      else if (ps === undefined && ((DB.data.subsidy[did] || {})[cid])) { var dv = ((def.subsidy || {})[did] || {})[cid]; src = JSON.stringify(DB.data.subsidy[did][cid]) !== JSON.stringify(dv) ? '직접' : '공식'; }
+      else src = '공식';
+      if (src === '공식') { var m = /(\d{4}-\d{2}-\d{2}) (\d+)시 (\d+)분/.exec(((def.planSubSrc || {})[cid]) || ''); at = m ? m[1] + ' ' + ('0' + m[2]).slice(-2) + ':' + m[3] : (def.officialAt || null); }
+    }
+    return {
+      joinType: (JOIN.find(function (j) { return j[0] === s.join; }) || [0, null])[1],
+      price: r.dev ? n0(r.price) : null,
+      commonSubsidy: r.subMode === 'common' ? (unk ? null : n0(r.common)) : null,
+      extraSubsidy: n0(r.extra), discountType: r.subMode === 'common' ? '공통지원금' : r.subMode === 'select' ? '선택약정' : null,
+      contract: r.subMode === 'common' || r.subMode === 'select' ? '24개월' : null,
+      months: n0(r.months), installment: n0(r.principal), monthlyInstallment: n0(r.instMonthly),
+      planFee: r.plan ? n0(r.fee) : null, planMonthly: r.plan ? n0(r.planMonthly - r.cardOff) : null,
+      addons: (r.addons || []).map(function (a) { return a.name; }).join(', '), addonFee: n0(r.addonFee),
+      cash: n0(r.cash), usedDiscount: n0(r.usedOff), etc: n0(r.etc), source: src, checkedAt: at
+    };
+  }
+  function tmSend(rec, kind, model, color, detail) {
     var k = tmKey();
     var body = { id: rec.id, store: DB.store(rec.store).name, kind: kind, carrier: rec.carrier || '', model: model || '', color: color || '', plan: rec.plan || '', monthly: n0(rec.monthly), staff: rec.staff || '' };
+    if (detail) body.detail = detail;
     /* 기본: 우리 서버(로그인 확인)가 대신 보내요 → 매장 기기에 열쇠를 넣을 필요 없음. 기기에 열쇠를 넣었으면 그걸로 바로 보내요. */
     var req = k ? fetch(TM_URL, { method: 'POST', credentials: 'omit', headers: { 'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       : fetch('/__tm', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -1147,7 +1173,8 @@
     DB.records.unshift({ id: G.uid(), at: G.nowStr(), store: DB.prefs.store, staff: staff, state: G.clone(s), monthly: r.monthly, carrier: r.car.name, device: r.dev ? r.dev.name + (s.color && s.mode !== 'used' ? ' ' + s.color : '') : '', plan: r.plan ? r.plan.name : '' });
     if (DB.records.length > 2000) DB.records.length = 2000;
     DB.saveRecords(); closeModal(); toast('상담을 저장했어요'); saveDraft();
-    tmSend(DB.records[0], 'mobile', r.dev ? r.dev.name : '', s.mode !== 'used' ? (s.color || '') : '');
+    var det = null; try { det = tmDetail(s, r); } catch (e) {}
+    tmSend(DB.records[0], 'mobile', r.dev ? r.dev.name : '', s.mode !== 'used' ? (s.color || '') : '', det);
     if (r.subMode === 'common' && r.common && pcRule(s.carrier)) pcWarn(s.carrier);
   }
   function wSave() {

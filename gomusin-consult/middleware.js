@@ -109,6 +109,13 @@ async function tm(req, u) {
   let b = {}; try { b = await req.json(); } catch (e) {}
   const o = {};
   ['id', 'store', 'kind', 'carrier', 'model', 'color', 'plan', 'monthly', 'staff'].forEach((k) => { if (b[k] != null) o[k] = k === 'monthly' ? Number(b[k]) || 0 : String(b[k]).slice(0, 120); });
+  /* 개통접수용 상담 내용 (정해진 칸만 · 개인정보 없음) */
+  if (b.detail && typeof b.detail === 'object') {
+    const d = {}, NUM = ['price', 'commonSubsidy', 'extraSubsidy', 'months', 'installment', 'monthlyInstallment', 'planFee', 'planMonthly', 'addonFee', 'cash', 'usedDiscount', 'etc'], STR = ['joinType', 'discountType', 'contract', 'addons', 'source', 'checkedAt'];
+    NUM.forEach((k) => { const v = b.detail[k]; d[k] = v == null || v === '' || !isFinite(Number(v)) ? null : Math.round(Number(v)); });
+    STR.forEach((k) => { const v = b.detail[k]; d[k] = v == null || v === '' ? null : String(v).slice(0, k === 'addons' ? 300 : 40); });
+    o.detail = d;
+  }
   if (!o.id) return json({ ok: false, msg: 'noid' }, 400);
   if (!o.staff) o.staff = u.name || '';
   try {
