@@ -1076,15 +1076,17 @@
   function pcRule(car) { var x = ((DB.data.planChange || {})[car]) || null; return x && x.min ? x : null; }
   function pcText(car) { var x = pcRule(car); return x ? '개통 ' + x.days + '일 뒤 월 ' + num(x.min) + '원 이상 요금제로 바꾸면 차액정산금 없음' + (x.ok ? '' : ' (확인 필요)') : ''; }
   /* 공통지원금으로 상담 저장하면 가운데 경고 팝업 */
-  function pcWarn(car) {
+  function pcWarn(car, done) {
     var x = pcRule(car), c = DB.carrier(car) || {};
     var body = '<div class="pcw"><svg class="pcw-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.4 21h21.2L12 2.6z" fill="#EF233C"/><path d="M12 9v5.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.4" fill="#fff"/></svg>' +
       '<div class="pcw-t">고객님!</div><div class="pcw-c">' + esc(c.name || '') + ' 공통지원금으로 개통하셨어요</div>' +
       '<div class="pcw-m"><b>6개월(' + x.days + '일) 뒤</b>에는 요금제를 자유롭게 바꾸셔도 되지만,</div>' +
       '<div class="pcw-amt num">월 ' + num(x.min) + '원</div>' +
       '<div class="pcw-m"><b class="red">이 요금제 밑으로</b> 쓰시면 받으신 공통지원금이 <b class="red">청구돼요</b> (차액 정산)</div>' +
-      '</div><div class="modal-f"><button class="btn pri lg" data-close style="width:100%">확인했어요</button></div>';
+      '</div><div class="modal-f"><button class="btn pri lg" data-pcok style="width:100%">확인했어요</button></div>';
     var m = modal('요금제 변경 안내', body, { size: 'sm' }); m.querySelector('.modal').classList.add('pcw-modal');
+    if (done) m.querySelector('[data-pcok]').onclick = function () { closeModal(); done(); };
+    else m.querySelector('[data-pcok]').setAttribute('data-close', '');
   }
   function toolFee() {
     var s = st(), r = G.calc(s);
@@ -1172,10 +1174,10 @@
     var staff = (window.GMS_ME && window.GMS_ME.n) || DB.prefs.staff || '';
     DB.records.unshift({ id: G.uid(), at: G.nowStr(), store: DB.prefs.store, staff: staff, state: G.clone(s), monthly: r.monthly, carrier: r.car.name, device: r.dev ? r.dev.name + (s.color && s.mode !== 'used' ? ' ' + s.color : '') : '', plan: r.plan ? r.plan.name : '' });
     if (DB.records.length > 2000) DB.records.length = 2000;
-    DB.saveRecords(); closeModal(); toast('상담을 저장했어요'); saveDraft();
+    DB.saveRecords(); closeModal(); toast('저장하였습니다'); saveDraft();
     var det = null; try { det = tmDetail(s, r); } catch (e) {}
     tmSend(DB.records[0], 'mobile', r.dev ? r.dev.name : '', s.mode !== 'used' ? (s.color || '') : '', det);
-    if (r.subMode === 'common' && r.common && pcRule(s.carrier)) pcWarn(s.carrier);
+    if (r.subMode === 'common' && r.common && pcRule(s.carrier)) pcWarn(s.carrier, function () { toast('저장하였습니다'); });
   }
   function wSave() {
     var x = wcalc(), w = x.w, nm = w.name + ' ' + x.inetName + (x.tv ? ' + ' + tvLabel(x.tv) : '') + (x.telName ? ' + ' + x.telName : '');
