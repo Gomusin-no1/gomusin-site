@@ -102,6 +102,22 @@ async function admin(req, u) {
 }
 /* 트러스트맵으로 보내기: 매장 기기에 열쇠를 넣지 않아도 되게, 열쇠는 Vercel 환경변수 TRUSTMAP_KEY 에만 둬요.
    로그인한 기기만 쓸 수 있고, 고객 이름 · 번호 · 메모는 받지도 보내지도 않아요. */
+/* TM-CLEAN-START · js/tm.js 의 clean() 과 똑같아야 해요 (tests/tm-contract.js 가 확인) */
+const TM_NUM = ['price', 'commonSubsidy', 'extraSubsidy', 'months', 'installment', 'monthlyInstallment', 'planFee', 'planMonthly', 'addonFee', 'cash', 'usedDiscount', 'etc', 'bundleOff', 'welfareOff', 'cardOff'];
+const TM_STR = ['joinType', 'carrier', 'model', 'modelBase', 'capacity', 'color', 'plan', 'discountType', 'contract', 'addons', 'source', 'checkedAt', 'bundle', 'welfare', 'cardName', 'usim'];
+const TM_USIM = ['후납', '선납', '기존'];
+function tmMax(k) { return k === 'addons' ? 300 : (k === 'model' || k === 'modelBase' || k === 'plan' || k === 'bundle' || k === 'welfare' || k === 'cardName') ? 120 : 40; }
+function tmNum(v) { return v == null || v === '' || !isFinite(Number(v)) ? null : Math.round(Number(v)); }
+function tmClean(src) {
+  const d = {}; src = src && typeof src === 'object' ? src : {};
+  TM_NUM.forEach((k) => { d[k] = tmNum(src[k]); });
+  TM_STR.forEach((k) => { const v = src[k]; d[k] = v == null || v === '' ? null : String(v).slice(0, tmMax(k)); });
+  if (d.usim != null && TM_USIM.indexOf(d.usim) < 0) d.usim = null;
+  const L = src.addonsList;
+  d.addonsList = Array.isArray(L) ? L.slice(0, 20).map((a) => { a = a && typeof a === 'object' ? a : {}; return { name: a.name == null || a.name === '' ? null : String(a.name).slice(0, 60), fee: tmNum(a.fee), months: tmNum(a.months) }; }) : null;
+  return d;
+}
+/* TM-CLEAN-END */
 const TM_URL = 'https://trustflow.co.kr/intake/api/records';
 async function tm(req, u) {
   const key = env('TRUSTMAP_KEY', 'TM_KEY');
@@ -110,12 +126,7 @@ async function tm(req, u) {
   const o = {};
   ['id', 'store', 'kind', 'carrier', 'model', 'color', 'plan', 'monthly', 'staff'].forEach((k) => { if (b[k] != null) o[k] = k === 'monthly' ? Number(b[k]) || 0 : String(b[k]).slice(0, 120); });
   /* 개통접수용 상담 내용 (정해진 칸만 · 개인정보 없음) */
-  if (b.detail && typeof b.detail === 'object') {
-    const d = {}, NUM = ['price', 'commonSubsidy', 'extraSubsidy', 'months', 'installment', 'monthlyInstallment', 'planFee', 'planMonthly', 'addonFee', 'cash', 'usedDiscount', 'etc'], STR = ['joinType', 'discountType', 'contract', 'addons', 'source', 'checkedAt'];
-    NUM.forEach((k) => { const v = b.detail[k]; d[k] = v == null || v === '' || !isFinite(Number(v)) ? null : Math.round(Number(v)); });
-    STR.forEach((k) => { const v = b.detail[k]; d[k] = v == null || v === '' ? null : String(v).slice(0, k === 'addons' ? 300 : 40); });
-    o.detail = d;
-  }
+  if (b.detail && typeof b.detail === 'object') o.detail = tmClean(b.detail);
   if (!o.id) return json({ ok: false, msg: 'noid' }, 400);
   if (!o.staff) o.staff = u.name || '';
   try {

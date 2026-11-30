@@ -76,5 +76,5 @@
    ]
   }
  ],
- "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ."
+ "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . || ! node tests/tm-contract.js"
 }

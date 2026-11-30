@@ -9,7 +9,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var app, S = {}, mode = 'wireless', adminTab = 'subsidy';
   var listMaker = '전체', listQ = '';
-  var JOIN = [['new', '신규'], ['mnp', '번호이동'], ['change', '기기변경']];
+  var TM = window.GMS_TM.bind(DB), JOIN = window.GMS_TM.JOIN;
   var MONTHS = [[0, '일시불'], [12, '12개월'], [24, '24개월'], [30, '30개월'], [36, '36개월'], [48, '48개월']];
   var MODES = { wireless: '휴대폰 상담', used: '중고폰 상담', mvno: '알뜰폰 상담' };
   var ROOT = { wireless: 'phone', mvno: 'mvno' };
@@ -195,23 +195,7 @@
     return DB.data.models.filter(function (x) { return !x.only || x.only === cid || m === 'mvno' && !x.only; });
   }
   /* 공식 출처에서 확인 못 한 공통지원금: 0원으로 보이지 않게 "확인 못 함"으로 표시 (사장님 기준 2026-11-29) */
-  function subUnk(did, cid, tier, pid) {
-    var def = window.DEFAULT_DATA || {}, pl = pid && DB.plan(pid);
-    if (pl && ((def.planSub || {})[cid])) {
-      var ps = DB.planSub(did, cid, pl);
-      if (ps === null && ((def.planSubNote || {})[cid] || {})[did]) return def.planSubNote[cid][did];
-      if (ps === null) return (def.planSubSrc || {})[cid] ? '이 요금제로는 공식몰 목록에 없음 (' + def.planSubSrc[cid] + ')' : '확인 못 함';
-      if (ps !== undefined) return '';
-      var a0 = (DB.data.subsidy[did] || {})[cid], dv0 = ((def.subsidy || {})[did] || {})[cid];
-      if (!(a0 && dv0 && JSON.stringify(a0) !== JSON.stringify(dv0))) return '이 요금제는 공식몰 지원금 조회에서 확인 못 함 (' + ((def.planSubSrc || {})[cid] || '') + ')';
-      return '';
-    }
-    var u = ((def.subUnknown || {})[did] || {})[cid]; if (!u) return '';
-    if (tier && u.tiers && u.tiers.indexOf(n0(tier)) < 0) return '';
-    var a = (DB.data.subsidy[did] || {})[cid] || [];
-    if (tier ? n0(a[tier - 1]) > 0 : a.some(function (v) { return n0(v) > 0; }) && !u.tiers) return '';
-    return u.why || '확인 못 함';
-  }
+  function subUnk(did, cid, tier, pid) { return TM.subUnk(did, cid, tier, pid); }
   function modelUnk(mid, cid) { var sk = DB.skus(mid); return sk.length && sk.every(function (d) { return subUnk(d.id, cid) && !(((DB.data.subsidy[d.id] || {})[cid] || []).some(function (v) { return n0(v) > 0; })); }); }
   function maxSubsidy(mid, cid) {
     var best = 0;
@@ -1131,30 +1115,7 @@
   var TM_KEY = 'gms-tm-key', TM_URL = 'https://trustflow.co.kr/intake/api/records';
   function tmKey() { try { return localStorage.getItem(TM_KEY) || ''; } catch (e) { return ''; } }
   /* 트러스트맵 개통접수용 상담 내용 (개인정보 없음 · 모르는 값은 0이 아니라 null) */
-  function tmDetail(s, r) {
-    var def = window.DEFAULT_DATA || {}, cid = s.carrier, did = s.device, pl = r.plan;
-    var unk = !!(r.dev && r.subMode === 'common' && subUnk(did, cid, pl && pl.tier, s.plan));
-    var src = null, at = null;
-    if (r.dev && r.subMode === 'common' && !unk) {
-      var ex = (def.planSubExtra || []).find(function (x) { return x.c === cid && x.did === did && pl && x.plan === pl.name; });
-      var ps = pl ? DB.planSub(did, cid, pl) : undefined;
-      if (ex) { src = '몽키'; at = ex.at || null; }
-      else if (ps === undefined && ((DB.data.subsidy[did] || {})[cid])) { var dv = ((def.subsidy || {})[did] || {})[cid]; src = JSON.stringify(DB.data.subsidy[did][cid]) !== JSON.stringify(dv) ? '직접' : '공식'; }
-      else src = '공식';
-      if (src === '공식') { var m = /(\d{4}-\d{2}-\d{2}) (\d+)시 (\d+)분/.exec(((def.planSubSrc || {})[cid]) || ''); at = m ? m[1] + ' ' + ('0' + m[2]).slice(-2) + ':' + m[3] : (def.officialAt || null); }
-    }
-    return {
-      joinType: (JOIN.find(function (j) { return j[0] === s.join; }) || [0, null])[1],
-      price: r.dev ? n0(r.price) : null,
-      commonSubsidy: r.subMode === 'common' ? (unk ? null : n0(r.common)) : null,
-      extraSubsidy: n0(r.extra), discountType: r.subMode === 'common' ? '공통지원금' : r.subMode === 'select' ? '선택약정' : null,
-      contract: r.subMode === 'common' || r.subMode === 'select' ? '24개월' : null,
-      months: n0(r.months), installment: n0(r.principal), monthlyInstallment: n0(r.instMonthly),
-      planFee: r.plan ? n0(r.fee) : null, planMonthly: r.plan ? n0(r.planMonthly - r.cardOff) : null,
-      addons: (r.addons || []).map(function (a) { return a.name; }).join(', '), addonFee: n0(r.addonFee),
-      cash: n0(r.cash), usedDiscount: n0(r.usedOff), etc: n0(r.etc), source: src, checkedAt: at
-    };
-  }
+  function tmDetail(s, r) { return TM.build(s, r); }
   function tmSend(rec, kind, model, color, detail) {
     var k = tmKey();
     var body = { id: rec.id, store: DB.store(rec.store).name, kind: kind, carrier: rec.carrier || '', model: model || '', color: color || '', plan: rec.plan || '', monthly: n0(rec.monthly), staff: rec.staff || '' };
@@ -1175,8 +1136,11 @@
     DB.records.unshift({ id: G.uid(), at: G.nowStr(), store: DB.prefs.store, staff: staff, state: G.clone(s), monthly: r.monthly, carrier: r.car.name, device: r.dev ? r.dev.name + (s.color && s.mode !== 'used' ? ' ' + s.color : '') : '', plan: r.plan ? r.plan.name : '' });
     if (DB.records.length > 2000) DB.records.length = 2000;
     DB.saveRecords(); closeModal(); toast('저장하였습니다'); saveDraft();
-    var det = null; try { det = tmDetail(s, r); } catch (e) {}
-    tmSend(DB.records[0], 'mobile', r.dev ? r.dev.name : '', s.mode !== 'used' ? (s.color || '') : '', det);
+    var det = null, bad = null, mdl = r.dev ? r.dev.name : '', clr = s.mode !== 'used' ? (s.color || '') : '';
+    try { det = tmDetail(s, r); bad = TM.check(det, s, r, { carrier: DB.records[0].carrier, model: mdl, color: clr, plan: DB.records[0].plan }); } catch (e) { bad = ['계산 오류 ' + (e && e.message)]; }
+    /* 한 칸이라도 화면과 다르면 트러스트맵으로 보내지 않아요 (틀린 값이 넘어가는 것보다 안 넘어가는 게 나아요) */
+    if (bad && bad.length) { DB.records[0].tmErr = bad.slice(0, 5); DB.saveRecords(); console.warn('[트러스트맵 보류]', bad); toast('트러스트맵 전송 보류(저장은 됨) · 값 불일치 ' + bad.length + '칸'); }
+    else tmSend(DB.records[0], 'mobile', mdl, clr, det);
     if (r.subMode === 'common' && r.common && pcRule(s.carrier)) pcWarn(s.carrier, function () { toast('저장하였습니다'); });
   }
   function wSave() {

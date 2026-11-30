@@ -1,0 +1,15 @@
+name: 컨설팅 → 트러스트맵 값 검사
+on:
+  push:
+    paths: ['gomusin-consult/**', '.github/workflows/consult-tm-contract.yml']
+  pull_request:
+    paths: ['gomusin-consult/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node gomusin-consult/tests/tm-contract.js
