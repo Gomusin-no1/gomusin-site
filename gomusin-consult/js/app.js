@@ -1284,7 +1284,7 @@
       '<div class="dpop-h"><div class="dpop-d">' + d[0] + '년 ' + Number(d[1]) + '월 ' + Number(d[2]) + '일</div><div class="dpop-t">변동사항</div></div>' +
       '<div class="dpop-n">매일 낮 12시에 통신사 공식 자료로 확인해 바꿔요. 아래 내용을 보고 상담해 주세요.</div>' +
       (rows ? '<div class="dpop-w"><table class="dpop-tb"><thead><tr><th>통신사</th><th>기기명 (모델)</th><th>변동사항</th><th>출고가</th><th>요금제 기준</th><th>지원금</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
-      ((L.changed || []).length || (L.popup || []).length ? '' : '<div class="dpop-g"><b>오늘 변동 없음</b></div>') +
+      ((L.popup || []).length ? '' : '<div class="dpop-g"><b>오늘 새 단말기 · 출고가 · 지원금 변동 없음</b></div>') +
       ((L.todo || []).length ? '<div class="dpop-g t"><b>아직 확인 못 한 것</b><ul>' + L.todo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="tvp-foot"><button class="btn pri" data-dpok style="grid-column:1/-1">확인</button></div></div>';
     var md = modal('오늘의 변동사항', body, { size: 'tvp-modal' });
