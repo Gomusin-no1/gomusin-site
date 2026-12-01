@@ -1116,7 +1116,14 @@
   function tmKey() { try { return localStorage.getItem(TM_KEY) || ''; } catch (e) { return ''; } }
   /* 트러스트맵 개통접수용 상담 내용 (개인정보 없음 · 모르는 값은 0이 아니라 null) */
   function tmDetail(s, r) { return TM.build(s, r); }
-  function tmSend(rec, kind, model, color, detail) {
+  /* 2026-12-01: 못 보낸 상담은 기록에 담아 두고 자동으로 다시 보내요 (트러스트맵은 같은 상담을 두 번 받아도 한 번만 넣어요) */
+  var TM_RETRY_DAYS = 7, TM_RETRY_MAX = 30, tmBusy = {};
+  function tmSend(rec, kind, model, color, detail, quiet) {
+    if (!rec || tmBusy[rec.id]) return;
+    rec.tmQ = { kind: kind, model: model || '', color: color || '', detail: detail || null, n: n0((rec.tmQ || {}).n) + 1, last: Date.now() };
+    DB.saveRecords(); tmBusy[rec.id] = 1;
+    var done = function () { delete tmBusy[rec.id]; };
+    var say = quiet ? function () {} : toast;
     var k = tmKey();
     var body = { id: rec.id, store: DB.store(rec.store).name, kind: kind, carrier: rec.carrier || '', model: model || '', color: color || '', plan: rec.plan || '', monthly: n0(rec.monthly), staff: rec.staff || '' };
     if (detail) body.detail = detail;
@@ -1124,10 +1131,22 @@
     var req = k ? fetch(TM_URL, { method: 'POST', credentials: 'omit', headers: { 'Authorization': 'Bearer ' + k, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       : fetch('/__tm', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     req.then(function (r) {
-      if (!k && r.status === 503) { toast('트러스트맵 열쇠가 아직 서버에 없어요 (저장은 됨)'); return; }
-      if (r.ok) { rec.tmAt = G.nowStr(); DB.saveRecords(); toast('트러스트맵으로 보냈어요'); return; }
-      return r.json().catch(function () { return {}; }).then(function (j) { var c = (j && j.status) || r.status; toast('트러스트맵 전송 실패(저장은 됨) · 코드 ' + c + (c === 401 ? ' 열쇠가 맞지 않아요' : c === 400 ? ' 매장 이름 확인 필요' : c === 404 ? ' 받는 주소 확인 필요' : '')); });
-    }).catch(function () { if (location.protocol === 'https:') toast('트러스트맵 전송 실패(저장은 됨) · 연결 안 됨'); });
+      done();
+      if (!k && r.status === 503) { say('트러스트맵 열쇠가 아직 서버에 없어요 (저장은 됨 · 나중에 자동으로 다시 보내요)'); return; }
+      if (r.ok) { rec.tmAt = G.nowStr(); delete rec.tmQ; DB.saveRecords(); toast(quiet ? '못 보냈던 상담을 트러스트맵으로 다시 보냈어요' : '트러스트맵으로 보냈어요'); return; }
+      return r.json().catch(function () { return {}; }).then(function (j) { var c = (j && j.status) || r.status; say('트러스트맵 전송 실패(저장은 됨 · 자동으로 다시 보내요) · 코드 ' + c + (c === 401 ? ' 열쇠가 맞지 않아요' : c === 400 ? ' 매장 이름 확인 필요' : c === 404 ? ' 받는 주소 확인 필요' : '')); });
+    }).catch(function () { done(); if (location.protocol === 'https:') say('트러스트맵 전송 실패(저장은 됨) · 연결 안 됨 · 연결되면 자동으로 다시 보내요'); });
+  }
+  /* 다시 보내기: 화면 열 때 · 인터넷 다시 연결될 때 · 5분마다. 7일 지났거나 30번 넘게 실패하면 멈춰요 (상담 기록에 빨간 표시) */
+  function tmRetry() {
+    var now = Date.now();
+    (DB.records || []).forEach(function (rec) {
+      var q = rec.tmQ; if (!q || rec.tmAt || tmBusy[rec.id]) return;
+      if (n0(q.n) >= TM_RETRY_MAX) return;
+      var at = Date.parse(String(rec.at || '').replace(' ', 'T') + '+09:00'); if (isFinite(at) && now - at > TM_RETRY_DAYS * 864e5) return;
+      if (now - n0(q.last) < Math.min(60, 2 * n0(q.n)) * 60e3) return; /* 점점 간격을 늘려요 (최대 1시간) */
+      tmSend(rec, q.kind, q.model, q.color, q.detail, true);
+    });
   }
   function doSave() {
     /* 상담 저장: 고객 정보 창 없이 바로 저장하고, 공통지원금이면 요금제 변경 안내를 바로 띄워요 */
@@ -1447,6 +1466,13 @@
   var SIGN_KEY = 'gms-consult-sign-';
   function signGet(id) { try { return localStorage.getItem(SIGN_KEY + id) || ''; } catch (e) { return ''; } }
   function signSet(id, v) { try { if (v) localStorage.setItem(SIGN_KEY + id, v); else localStorage.removeItem(SIGN_KEY + id); return true; } catch (e) { return false; } }
+  /* 트러스트맵으로 갔는지 한눈에: 보류(숫자 안 맞음) · 아직 못 보냄(자동으로 다시 보내는 중) */
+  function tmMark(x) {
+    if (!x || x.kind === 'wired' || x.tmAt) return '';
+    if (x.tmErr && x.tmErr.length) return ' <span class="rc-tm" style="color:#E11D48;font-weight:700" title="' + esc(x.tmErr.join(' / ')) + '">트러스트맵 보류</span>';
+    if (x.tmQ) return ' <span class="rc-tm" style="color:#B45309;font-weight:700" title="자동으로 다시 보내는 중 (' + n0(x.tmQ.n) + '번 시도)">트러스트맵 못 보냄</span>';
+    return '';
+  }
   function renderRecords() {
     var q = renderRecords.q || '';
     var allSt = !!renderRecords.all, myN = DB.records.filter(function (x) { return (x.store || 'bupyeong') === DB.prefs.store; }).length;
@@ -1457,7 +1483,7 @@
     h += '<div class="tbl-wrap"><table class="tbl rec-t"><thead><tr><th>시간</th><th>모델 · 색상</th><th class="hide-m">통신사</th><th class="r">월 요금</th><th class="hide-m">매장</th><th>고객</th><th></th></tr></thead><tbody>';
     h += list.map(function (x) {
       var cu = x.signedAt ? '<span class="rc-ok">✓ ' + esc(maskName(x.state.customer) || '사인 완료') + '</span>' : '<span class="rc-wait">개통 진행</span>';
-      return '<tr data-rid="' + x.id + '" class="st-' + esc(x.store || 'bupyeong') + ' ' + (x.signedAt ? 'done' : 'wait') + '"><td class="rc-time">' + esc(x.at.slice(5)) + '</td><td class="b">' + esc(x.device || '-') + '</td><td class="hide-m">' + esc(x.carrier) + '</td><td class="r b">' + num(x.monthly) + '원</td><td class="hide-m"><span class="st-chip st-' + esc(x.store || 'bupyeong') + '">' + esc(DB.store(x.store).name) + '</span></td><td>' + cu + '</td><td class="r rc-acts"><button class="btn sm" data-load="' + x.id + '">불러오기</button> <button class="btn sm red" data-del="' + x.id + '">삭제</button></td></tr>';
+      return '<tr data-rid="' + x.id + '" class="st-' + esc(x.store || 'bupyeong') + ' ' + (x.signedAt ? 'done' : 'wait') + '"><td class="rc-time">' + esc(x.at.slice(5)) + tmMark(x) + '</td><td class="b">' + esc(x.device || '-') + '</td><td class="hide-m">' + esc(x.carrier) + '</td><td class="r b">' + num(x.monthly) + '원</td><td class="hide-m"><span class="st-chip st-' + esc(x.store || 'bupyeong') + '">' + esc(DB.store(x.store).name) + '</span></td><td>' + cu + '</td><td class="r rc-acts"><button class="btn sm" data-load="' + x.id + '">불러오기</button> <button class="btn sm red" data-del="' + x.id + '">삭제</button></td></tr>';
     }).join('') || '<tr><td colspan="7" class="empty-note">저장한 상담이 없어요. 상담 화면에서 [상담 저장]을 누르면 여기에 쌓여요.</td></tr>';
     h += '</tbody></table></div></section>';
     app.innerHTML = '<div class="wrap">' + h + '</div>';
@@ -1913,6 +1939,7 @@
     if (ME && ME.s && ME.s !== 'all' && DB.data.stores.some(function (x) { return x.id === ME.s; })) { DB.prefs.store = ME.s; DB.savePrefs(); document.body.classList.add('st-lock'); var se = document.getElementById('store'); if (se) se.disabled = true; }
     if (ME && ME.r !== 'admin') document.body.classList.add('no-admin');
     loadDraft(); bind(); render();
+    setTimeout(tmRetry, 3000); setInterval(tmRetry, 5 * 60e3); window.addEventListener('online', function () { setTimeout(tmRetry, 2000); });
     setTimeout(dailyPopup, 400);
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
     var lastChk = Date.now();

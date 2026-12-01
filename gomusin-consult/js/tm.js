@@ -11,14 +11,17 @@
   /* 트러스트맵과 맞춘 기준 키 (절대 이름 바꾸지 않기) */
   var KEYS = ['joinType', 'carrier', 'model', 'modelBase', 'capacity', 'color', 'plan', 'price', 'commonSubsidy', 'extraSubsidy', 'discountType', 'contract', 'months', 'installment', 'monthlyInstallment', 'planFee', 'cash', 'addons', 'bundle', 'welfare', 'usim'];
   /* 보내는 칸 전체: 숫자 칸 · 글자 칸 · 목록 칸 */
-  var NUM = ['price', 'commonSubsidy', 'extraSubsidy', 'months', 'installment', 'monthlyInstallment', 'planFee', 'planMonthly', 'addonFee', 'cash', 'usedDiscount', 'etc', 'bundleOff', 'welfareOff', 'cardOff'];
-  var STR = ['joinType', 'carrier', 'model', 'modelBase', 'capacity', 'color', 'plan', 'discountType', 'contract', 'addons', 'source', 'checkedAt', 'bundle', 'welfare', 'cardName', 'usim'];
+  var NUM = ['price', 'commonSubsidy', 'extraSubsidy', 'months', 'installment', 'monthlyInstallment', 'planFee', 'planMonthly', 'addonFee', 'cash', 'usedDiscount', 'etc', 'bundleOff', 'welfareOff', 'cardOff',
+    /* 2026-12-01 추가: 화면 계산에 쓰는 할인을 하나도 빠짐없이 보내요 (트러스트맵이 다시 계산해서 맞춰 봐요) */
+    'passOff', 'lightOff', 'lightMonthly', 'selectOff', 'militaryOff', 'familyOff', 'promoOff', 'dualFee', 'usimFee', 'beforeCash', 'monthlyTotal'];
+  var STR = ['joinType', 'carrier', 'model', 'modelBase', 'capacity', 'color', 'plan', 'discountType', 'contract', 'addons', 'source', 'checkedAt', 'bundle', 'welfare', 'cardName', 'usim',
+    'passName', 'lightCard', 'familyName', 'usimName'];
   var LIST = ['addonsList'];
   var USIM = ['후납', '선납', '기존'];
   var JOIN = [['new', '신규'], ['mnp', '번호이동'], ['change', '기기변경']];
 
   function n0(v) { var n = Number(String(v == null ? '' : v).replace(/[^0-9.-]/g, '')); return isFinite(n) ? n : 0; }
-  function strMax(k) { return k === 'addons' ? 300 : (k === 'model' || k === 'modelBase' || k === 'plan' || k === 'bundle' || k === 'welfare' || k === 'cardName') ? 120 : 40; }
+  function strMax(k) { return k === 'addons' ? 300 : (k === 'model' || k === 'modelBase' || k === 'plan' || k === 'bundle' || k === 'welfare' || k === 'cardName' || k === 'passName' || k === 'lightCard' || k === 'familyName' || k === 'usimName') ? 120 : 40; }
 
   /* 서버(middleware.js)와 똑같이 걸러요. 테스트가 두 쪽 결과가 같은지 확인해요. */
   function clean(src) {
@@ -33,6 +36,30 @@
       return { name: a.name == null || a.name === '' ? null : String(a.name).slice(0, 60), fee: f == null || f === '' || !isFinite(Number(f)) ? null : Math.round(Number(f)), months: m == null || m === '' || !isFinite(Number(m)) ? null : Math.round(Number(m)) };
     }) : null;
     return d;
+  }
+
+  /* 보낸 칸끼리 덧셈 · 뺄셈이 맞는지 봐요. 트러스트맵(consult_intake.py arith_errors)도 똑같이 다시 계산해요.
+     ① 할부원금 = 출고가 − 공통지원금 − 추가지원금 − 패스 − 중고보상 − 기타 − 라이트카드 − 현금 (0 밑으로는 안 내려감)
+     ② 요금(카드 할인 빼기 전) = 월정액 − 선택약정 − 결합 − 복지 − 군인 − 가족 − 프로모션 (0 밑 안 됨) + 듀얼
+     ③ 한 달 합계 = 할부금 − 라이트카드 월할인 + 요금 + 부가서비스 */
+  function arith(d) {
+    var e = [];
+    if (!d || typeof d !== 'object') return e;
+    function v(k) { return d[k] == null ? 0 : d[k]; }
+    if (d.price != null && d.beforeCash != null) {
+      var bc = Math.max(0, v('price') - v('commonSubsidy') - v('extraSubsidy') - v('passOff') - v('usedDiscount') - v('etc') - v('lightOff'));
+      if (bc !== d.beforeCash) e.push('계산: 현금 전 금액 ' + bc + ' ≠ ' + d.beforeCash);
+    }
+    if (d.beforeCash != null && d.installment != null && d.beforeCash - v('cash') !== d.installment) e.push('계산: 할부원금 ' + (d.beforeCash - v('cash')) + ' ≠ ' + d.installment);
+    if (d.planFee != null && d.planMonthly != null) {
+      var pm = Math.max(0, v('planFee') - v('selectOff') - v('bundleOff') - v('welfareOff') - v('militaryOff') - v('familyOff') - v('promoOff')) + v('dualFee') - v('cardOff');
+      if (pm !== d.planMonthly) e.push('계산: 요금 ' + pm + ' ≠ ' + d.planMonthly);
+    }
+    if (d.monthlyTotal != null) {
+      var mt = v('monthlyInstallment') - v('lightMonthly') + v('planMonthly') + v('addonFee');
+      if (mt !== d.monthlyTotal) e.push('계산: 한 달 합계 ' + mt + ' ≠ ' + d.monthlyTotal);
+    }
+    return e;
   }
 
   function bind(DB) {
@@ -55,6 +82,7 @@
       if (tier ? n0(a[tier - 1]) > 0 : a.some(function (v) { return n0(v) > 0; }) && !u.tiers) return '';
       return u.why || '확인 못 함';
     }
+    function nameOf(L, id) { var x = (L || []).find(function (a) { return a.id === id; }); return x ? x.name || null : null; }
     function addonsOf(r) { return (r.addons || []).concat(r.swap ? [r.swap] : []); }
     function capOf(dev) { return dev && dev.cap ? String(dev.cap) : null; }
     function baseOf(dev) {
@@ -104,7 +132,15 @@
         cardName: C ? C.name || null : null,
         cardOff: C ? ((r.cardTiers || []).length ? n0(r.cardOff) : null) : null,
         usim: null, /* 후납 · 선납 · 기존 고르는 칸이 아직 화면에 없어서 확인 못 함 = null */
-        cash: n0(r.cash), usedDiscount: n0(r.usedOff), etc: n0(r.etc), source: src, checkedAt: at
+        cash: n0(r.cash), usedDiscount: n0(r.usedOff), etc: n0(r.etc), source: src, checkedAt: at,
+        passOff: n0(r.passOff), passName: r.passOff > 0 ? nameOf(DB.data.passes, s.pass) : null,
+        lightOff: n0(r.lightOff), lightMonthly: n0(r.lightMon), lightCard: r.light ? r.light.name || null : null,
+        selectOff: pl ? n0(r.selectOff) : null,
+        militaryOff: n0(r.milOff), familyOff: n0(r.famOff), familyName: r.famD ? r.famD.name || null : null,
+        promoOff: n0(r.promo), dualFee: n0(r.dual),
+        usimFee: n0(r.usim), usimName: r.usimItem ? r.usimItem.name || null : null,
+        beforeCash: dev ? n0(r.beforeCash) : null,
+        monthlyTotal: n0(r.monthly)
       };
     }
 
@@ -141,6 +177,11 @@
         var sum = L.reduce(function (t, a) { return t + n0(a.fee); }, 0); if (sum !== d.addonFee) e.push('addonsList 합계 ' + sum + ' ≠ addonFee ' + d.addonFee);
         L.forEach(function (a, i) { if (a.months === 0) e.push('addonsList[' + i + '].months 가 0 (기간 없음은 null)'); if (a.fee == null || a.name == null) e.push('addonsList[' + i + '] 빈 칸'); });
       }
+      /* 2026-12-01 추가: 보낸 칸만으로 다시 계산해도 같은 숫자가 나와야 해요 (덧셈 · 뺄셈 검사) */
+      eq('passOff', n0(r.passOff)); eq('lightOff', n0(r.lightOff)); eq('lightMonthly', n0(r.lightMon));
+      eq('militaryOff', n0(r.milOff)); eq('familyOff', n0(r.famOff)); eq('promoOff', n0(r.promo)); eq('dualFee', n0(r.dual));
+      eq('usimFee', n0(r.usim)); eq('monthlyTotal', n0(r.monthly));
+      e = e.concat(arith(d));
       /* 이름이 없으면 할인액도 없어야 해요 */
       [['bundle', 'bundleOff'], ['welfare', 'welfareOff'], ['cardName', 'cardOff']].forEach(function (p) { if (d[p[0]] == null && d[p[1]] != null) e.push(p[1] + ' 있는데 ' + p[0] + ' 없음'); });
       if (d.usim != null && USIM.indexOf(d.usim) < 0) e.push('usim 값이 후납 · 선납 · 기존 이 아님');
@@ -158,5 +199,5 @@
     return { subUnk: subUnk, build: build, check: check };
   }
 
-  root.GMS_TM = { KEYS: KEYS, NUM: NUM, STR: STR, LIST: LIST, JOIN: JOIN, USIM: USIM, clean: clean, bind: bind };
+  root.GMS_TM = { KEYS: KEYS, NUM: NUM, STR: STR, LIST: LIST, JOIN: JOIN, USIM: USIM, clean: clean, arith: arith, bind: bind };
 })(typeof window !== 'undefined' ? window : globalThis);

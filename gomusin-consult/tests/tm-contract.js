@@ -73,6 +73,26 @@ cars.forEach((c) => {
     s.usedOff = (i % 2) * 100000; s.etc = (k % 2) * 10000; s.subMode = k % 2 ? 'select' : 'common';
     run(s);
   }));
+  /* 2026-12-01: 패스 · 라이트카드 · 군인 · 가족 · 프로모션 · 듀얼 · 유심까지 섞어서 덧셈 · 뺄셈 검사 */
+  const ps = D.passes || [], lc = (D.lightCards || []).filter((x) => !x.carrier || x.carrier === c.id);
+  const fm = ((D.famDisc || {})[c.id]) || [], us = (D.usims || []).filter((u) => u.carrier === c.id);
+  devs.slice(0, 10).forEach((dv, i) => plans.slice(0, 8).forEach((p, k) => {
+    const s = base(c.id); s.device = dv.id; s.plan = p.id; s.subMode = k % 2 ? 'select' : 'common';
+    s.pass = ps.length && k % 2 ? ps[(i + k) % ps.length].id : ''; s.passAmt = s.pass ? 70000 + k * 1000 : 0;
+    s.light = lc.length && k % 3 !== 0 ? lc[(i + k) % lc.length].id : ''; s.lightAmt = 33000; s.lightTier = k % 3;
+    s.military = k % 4 === 1; s.fam = fm.length && k % 3 === 2 ? fm[(i + k) % fm.length].id : '';
+    s.promo = (k % 2) * 3300; s.dual = k % 5 === 0;
+    s.usim = us.length ? us[(i + k) % us.length].id : true;
+    s.bundle = bu.length && k % 2 ? bu[(i + k) % bu.length].id : ''; s.bundleAmt = 5500; s.bundleN = 2;
+    s.welfare = D.welfare.length && k % 3 === 1 ? D.welfare[(i + k) % D.welfare.length].id : '';
+    s.card = cd.length && k % 2 ? cd[(i + k) % cd.length].id : ''; s.cardTier = k % 3;
+    s.addons = ad.slice(0, k % 3).map((x) => x.id);
+    s.months = [24, 36, 12, 0][k % 4]; s.extra = (i % 3) * 70000; s.usedOff = (k % 2) * 50000; s.etc = (i % 2) * 20000;
+    s.cashMode = ['none', 'part', 'full'][k % 3]; s.cash = 100000;
+    const d = run(s);
+    ok(T.arith(d).length === 0, '덧셈 · 뺄셈 안 맞음: ' + s.device + ' ' + s.plan + ' → ' + T.arith(d).join(' / '));
+    ok(d.monthlyTotal === G.calc(s).monthly, '한 달 합계가 화면과 다름: ' + s.device + ' ' + s.plan);
+  }));
 });
 
 /* 5. 일부러 틀린 값을 넣으면 검사가 잡는지 (검사가 빈 검사가 아닌지 확인) */
@@ -85,8 +105,17 @@ const bad = [
   (d) => (d.addons = 'x'), (d) => (d.addonsList = d.addonsList.slice(1)), (d) => (d.addonFee += 1), (d) => (d.planFee = 0),
   (d) => (d.usim = '모름'), (d) => (d.bundleOff = 1000), (d) => (d.carrier = d.carrier + 'X'), (d) => (d.newKey = 1), (d) => (d.months = '24'),
   (d) => (d.installment = null), (d) => d.addonsList.length && (d.addonsList[0].months = 0), (d) => (d.model = d.model + ' '),
-  (d) => (d.commonSubsidy = (d.commonSubsidy || 0) + 1), (d) => delete d.joinType
+  (d) => (d.commonSubsidy = (d.commonSubsidy || 0) + 1), (d) => delete d.joinType,
+  /* 2026-12-01: 새 칸 하나만 틀려도 잡아야 해요 */
+  (d) => (d.passOff += 1000), (d) => (d.lightOff += 1000), (d) => (d.lightMonthly += 100), (d) => (d.selectOff = (d.selectOff || 0) + 100),
+  (d) => (d.militaryOff += 100), (d) => (d.familyOff += 100), (d) => (d.promoOff += 100), (d) => (d.dualFee += 100),
+  (d) => (d.beforeCash += 1), (d) => (d.monthlyTotal += 1), (d) => (d.planMonthly += 10), (d) => (d.usimFee += 1), (d) => delete d.monthlyTotal
 ];
+/* 덧셈 · 뺄셈 검사 자체가 틀린 숫자를 잡는지 (트러스트맵도 같은 규칙) */
+[['beforeCash', 1], ['installment', 1], ['planMonthly', 10], ['monthlyTotal', 1], ['selectOff', 100], ['passOff', 100]].forEach(([k, add]) => {
+  const d = JSON.parse(JSON.stringify(d0)); d[k] = (d[k] || 0) + add; ok(T.arith(d).length > 0, '덧셈 · 뺄셈 검사가 ' + k + ' 틀림을 못 잡음');
+});
+ok(T.arith(d0).length === 0, '정상 값인데 덧셈 · 뺄셈 검사가 틀렸다고 함');
 bad.forEach((f, i) => { const d = JSON.parse(JSON.stringify(d0)); f(d); ok(M.check(d, s0, r0, top0).length > 0, '틀린 값 ' + i + ' 을 검사가 못 잡음'); });
 ok(M.check(d0, s0, r0, Object.assign({}, top0, { plan: '다른 요금제' })).length > 0, '목록 값과 다른 요금제를 못 잡음');
 
