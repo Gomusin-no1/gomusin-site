@@ -1,8 +1,44 @@
 {
   "_설명": "1순위 출처: 몽키컨설팅 화면 값 (사장님이 보낸 캡처를 사람이 읽어 옮긴 값). Claude는 몽키 앱을 직접 못 열어요. checkedAt = 캡처를 받은 시각(KST). 캡처에 보인 요금제 · 가입유형 한 줄만 적고, 안 보인 것은 적지 않아요(=확인 못 함).",
   "rows": [
-    {"carrier": "SKT", "device": "갤럭시 S26 5G 256G_NEW", "model": "SM-S942_256G_NEW", "price": 1403600, "joinType": "기기변경", "plan": "베스트 109", "commonSubsidy": 750000, "contract": "24개월", "source": "몽키컨설팅 캡처 (사장님, 구매 안내서 2026-11-29)", "checkedAt": "2026-11-29 14:50", "file": "file_01RFxcz91HXbNAPEvGu12rW5"},
-    {"carrier": "KT", "device": "갤럭시 S26 5G 256G_NEW", "model": "SM-S942_256G_NEW", "price": 1403600, "joinType": "번호이동", "plan": "초이스 110 (폰케어)", "commonSubsidy": 750000, "contract": "심플코스 24개월", "source": "몽키컨설팅 캡처 (사장님, 구매 안내서 2026-11-29)", "checkedAt": "2026-11-29 14:50", "file": "file_01UnjSgdA8pNNTr3meawePXX"},
-    {"carrier": "LGU", "device": "갤럭시 S26 5G 256G_NEW", "model": "SM-S942_256G_NEW", "price": 1403600, "commonSubsidy": null, "note": "사장님: LG는 아직 (공시 안 올라옴)", "checkedAt": "2026-11-29 14:50"}
+    {
+      "carrier": "SKT",
+      "device": "갤럭시 S26 5G 256G_NEW",
+      "model": "SM-S942_256G_NEW",
+      "price": 1403600,
+      "joinType": "기기변경",
+      "plan": "베스트 109",
+      "commonSubsidy": 750000,
+      "contract": "24개월",
+      "source": "몽키컨설팅 캡처 (사장님, 구매 안내서 2026-11-29)",
+      "checkedAt": "2026-11-29 14:50",
+      "file": "file_01RFxcz91HXbNAPEvGu12rW5"
+    },
+    {
+      "carrier": "KT",
+      "device": "갤럭시 S26 5G 256G_NEW",
+      "model": "SM-S942_256G_NEW",
+      "price": 1403600,
+      "joinType": "번호이동",
+      "plan": "초이스 110 (폰케어)",
+      "commonSubsidy": 750000,
+      "contract": "심플코스 24개월",
+      "source": "몽키컨설팅 캡처 (사장님, 구매 안내서 2026-11-29)",
+      "checkedAt": "2026-11-29 14:50",
+      "file": "file_01UnjSgdA8pNNTr3meawePXX"
+    },
+    {
+      "carrier": "LGU",
+      "device": "갤럭시 S26 5G 256G_NEW",
+      "model": "SM-S942_256G_NEW",
+      "price": 1403600,
+      "joinType": "기기변경",
+      "plan": "플러스플랜 115",
+      "commonSubsidy": 750000,
+      "contract": "식스플랜 24개월",
+      "source": "몽키컨설팅 캡처 (사장님, 2026-12-03 18:09 받음 · 화면 26/12/01 기준)",
+      "checkedAt": "2026-12-03 18:09",
+      "file": "file_01BzyDcQF4NoB8BSPU3GQaTu"
+    }
   ]
 }
