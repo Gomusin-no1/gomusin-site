@@ -1263,11 +1263,19 @@
       if ($('#modal')) return;
     }
     var d = String(L.date).split('-');
+    /* 같은 날 여러 번 확인했으면(예: 오전 11시 · 낮 12시) 그날 것을 모두 합쳐 보여 줘요 */
+    var day = ((window.DEFAULT_DATA || {}).updateLog || []).filter(function (x) { return x && x.date === L.date; });
+    var seenP = {}, seenT = {}, allPop = [], allTodo = [];
+    day.slice().reverse().forEach(function (x) {
+      (x.popup || []).forEach(function (r) { var k = JSON.stringify(r); if (!seenP[k]) { seenP[k] = 1; allPop.push(r); } });
+    });
+    (L.todo || []).forEach(function (t) { if (!seenT[t]) { seenT[t] = 1; allTodo.push(t); } });
+    L = { date: L.date, popup: allPop, todo: allTodo };
     var rows = (L.popup || []).map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="l">' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="num">' + (typeof r[3] === 'number' ? num(r[3]) + '원' : esc(r[3])) + '</td><td>' + esc(r[4]) + '</td><td class="num">' + esc(r[5]) + '</td></tr>'; }).join('');
     var body = '<div class="dpop">' +
       '<div class="dpop-top"><label class="chk"><input type="checkbox" data-dphide> 오늘 하루 보지 않기</label></div>' +
       '<div class="dpop-h"><div class="dpop-d">' + d[0] + '년 ' + Number(d[1]) + '월 ' + Number(d[2]) + '일</div><div class="dpop-t">변동사항</div></div>' +
-      '<div class="dpop-n">매일 낮 12시에 통신사 공식 자료로 확인해 바꿔요. 아래 내용을 보고 상담해 주세요.</div>' +
+      '<div class="dpop-n">매일 오전 11시에 몽키컨설팅 · 통신사 공식 자료로 확인해 바꿔요. 아래 내용을 보고 상담해 주세요.</div>' +
       (rows ? '<div class="dpop-w"><table class="dpop-tb"><thead><tr><th>통신사</th><th>기기명 (모델)</th><th>변동사항</th><th>출고가</th><th>요금제 기준</th><th>지원금</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
       ((L.popup || []).length ? '' : '<div class="dpop-g"><b>오늘 새 단말기 · 출고가 · 지원금 변동 없음</b></div>') +
       ((L.todo || []).length ? '<div class="dpop-g t"><b>아직 확인 못 한 것</b><ul>' + L.todo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
