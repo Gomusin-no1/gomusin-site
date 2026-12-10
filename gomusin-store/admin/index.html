@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>시세 관리 콘솔 — 고무신모바일</title>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F5F7;color:#0A0C10;
+  font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 90px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.05em;margin:0}
+.sub{font-size:13px;color:#5B626D;margin:4px 0 0}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;
+  padding:0 18px;border-radius:10px;border:1px solid rgba(10,12,16,.14);background:#fff;color:#0A0C10;
+  font-size:14px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;letter-spacing:0;
+  box-shadow:0 1px 2px rgba(10,12,16,.05)}
+.btn:hover{border-color:#0A0C10;transform:translateY(-1px)}
+.btn--p{background:#1F4BFF;border-color:#1F4BFF;color:#fff}
+.btn--g{background:#00C08B;border-color:#00C08B;color:#fff}
+.btn--p:hover{background:#0A2ACC;border-color:#0A2ACC}
+.btn--g{background:#00C08B;border-color:#00C08B;color:#fff}
+.card{background:#fff;border:1px solid rgba(10,12,16,.10);border-radius:16px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(10,12,16,.04);margin-bottom:20px}
+.card h2{font-size:15px;font-weight:800;letter-spacing:-.03em;margin:0;padding:18px 22px;
+  border-bottom:1px solid rgba(10,12,16,.07);display:flex;align-items:center;gap:10px}
+.card h2 small{font-weight:600;font-size:12px;color:#8A919C}
+.notice{background:#FFF8E6;border:1px solid #F2D68A;border-radius:12px;padding:14px 18px;
+  font-size:13px;line-height:1.75;color:#6B5312;margin-bottom:20px}
+.notice b{color:#3F3000}
+table{width:100%;border-collapse:collapse;font-size:14px}
+tbody td:first-child{min-width:150px}
+th{text-align:left;padding:12px 14px;white-space:nowrap;background:#FAFBFC;border-bottom:1px solid rgba(10,12,16,.08);
+  font-size:11.5px;font-weight:700;color:#6B7280;white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid rgba(10,12,16,.05);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr:hover{background:#FAFBFF}
+.nm{font-weight:800;letter-spacing:-.03em;font-size:15px;white-space:nowrap}
+.nm small{display:block;font-weight:500;font-size:11px;color:#8A919C;margin-top:2px}
+.retail{font-family:ui-monospace,monospace;font-size:13.5px;color:#5B626D;white-space:nowrap}
+.cell{display:flex;flex-direction:column;gap:3px;min-width:118px}
+.cell label{font-size:10.5px;font-weight:700;color:#8A919C;letter-spacing:0}
+.fin{display:flex;align-items:baseline;gap:4px;font-weight:700}
+.fin input{width:78px;height:38px;padding:0 10px;border:1.4px solid rgba(10,12,16,.14);
+  border-radius:8px;font-size:17px;font-weight:800;letter-spacing:-.03em;
+  font-family:ui-monospace,monospace;text-align:right;background:#fff;transition:.15s}
+.fin input:focus{outline:0;border-color:#1F4BFF;box-shadow:0 0 0 3px rgba(31,75,255,.12)}
+.fin span{font-size:12px;color:#8A919C;font-weight:600}
+.zero input{color:#1F4BFF}
+.add{font-size:11.5px;color:#8A919C;font-family:ui-monospace,monospace}
+.add b{color:#0A0C10;font-weight:700}
+.st{display:flex;flex-direction:column;gap:3px;padding:14px 22px;border-bottom:1px solid rgba(10,12,16,.05)}
+.st:last-child{border-bottom:0}
+.st b{font-size:14.5px;letter-spacing:-.03em}
+.st span{font-size:12.5px;color:#5B626D}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(14px);border-top:1px solid rgba(10,12,16,.1);padding:12px 24px;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:30}
+.bar .stat{font-size:12.5px;color:#5B626D}
+.bar .stat b{color:#0A0C10}
+.ta{width:100%;height:200px;border:1.4px solid rgba(10,12,16,.14);border-radius:10px;
+  padding:14px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6;resize:vertical}
+.hint{font-size:12.5px;color:#5B626D;margin:0;padding:0 22px 18px;line-height:1.8}
+@media(max-width:760px){
+  .wrap{padding:18px 14px 120px}
+  h1{font-size:20px}
+  table{font-size:13px}
+  th,td{padding:10px 8px}
+  .fin input{width:66px;height:36px;font-size:15px}
+  .card h2{padding:15px 16px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="hd__in">
+    <a class="brand" href="/"><span class="brand__pre">휴대폰성지 폰명장</span><span class="brand__core"><svg class="brand__house" viewBox="5 9 90 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="고무신모바일">
+  <g fill="none" stroke="#151A2E" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M9 47 L50 13 L91 47"/>
+    <path d="M23 41 L23 87 L77 87 L77 24"/>
+    <path d="M77 24 L88 24 L88 40"/>
+  </g>
+  <path d="M50 73c-9-6.2-14.2-11.4-14.2-17.2 0-4.8 3.7-8.4 8.2-8.4 2.7 0 4.9 1.3 6 3.3 1.1-2 3.3-3.3 6-3.3 4.5 0 8.2 3.6 8.2 8.4C64.2 61.6 59 66.8 50 73z" fill="#D7191F"/>
+</svg><img class="brand__brush" src="/assets/brush-gomusin.png" alt="고무신" width="544" height="257"></span><span class="brand__post">모바일</span></a>
+    <nav class="hd__nav"><a href="/">홈</a><a href="/price/">오늘 시세</a><a href="/store/">매장</a><a href="/review/">후기·예약</a><a href="/guide/">가이드</a><a href="/faq/">FAQ</a></nav>
+    <a class="hd__tel" href="tel:+82-1588-2476">1588-2476</a>
+    <span class="tag-admin">관리 콘솔</span>
+  </div>
+</header>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>시세 관리 콘솔</h1>
+      <p class="sub">고무신모바일 · 부평본점 · 간석점 · 숭의점 — 모델별 최종 구매원금 관리</p>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn" id="btnReload">되돌리기</button>
+    <button class="btn btn--p" id="btnExport">JSON 내려받기</button>
+  </header>
+
+  <div class="notice">
+    <b>사용 방법</b> — 각 칸의 <b>최종 구매원금</b>을 만원 단위로 고치면 매장 추가지원금이 자동 계산됩니다.
+    수정 내용은 이 브라우저에 저장되고, <b>JSON 내려받기</b>로 파일을 받아 홈페이지에 반영합니다.
+    <b>0</b>을 넣으면 완납 0원, <b>문의</b>로 표시할 모델은 값을 비워 두세요.
+  </div>
+
+  <div class="card">
+    <h2>모델별 시세 <small id="cnt"></small></h2>
+    <div style="overflow-x:auto">
+      <table id="tbl">
+        <thead><tr>
+          <th>모델</th><th>출고가</th>
+          <th>SKT 번호이동</th><th>SKT 기기변경</th>
+          <th>KT 번호이동</th><th>KT 기기변경</th>
+          <th>LG 번호이동</th><th>LG 기기변경</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint">단위: 만원 · 최종 구매원금 = 출고가 − 공통지원금 − 매장 추가지원금</p>
+  </div>
+
+  <div class="card">
+    <h2>매장 정보</h2>
+    <div class="st"><b>부평본점</b><span>인천 부평구 열우물로87번길</span><span>010-7667-0687 · 매일 10:00–20:00</span></div><div class="st"><b>간석점</b><span>인천 부평구 배곶남로21번길</span><span>010-8500-0687 · 매일 10:00–20:00</span></div><div class="st"><b>숭의점</b><span>인천 미추홀구 독배로 437</span><span>010-5965-0687 · 매일 10:00–20:00</span></div>
+  </div>
+
+  <div class="card">
+    <h2>내보낸 데이터 <small>복사해서 개발자에게 전달</small></h2>
+    <div style="padding:0 22px 22px">
+      <textarea class="ta" id="out" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div><a class="brand" href="/"><span class="brand__pre">휴대폰성지 폰명장</span><span class="brand__core"><svg class="brand__house" viewBox="5 9 90 82" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="고무신모바일">
+  <g fill="none" stroke="#151A2E" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M9 47 L50 13 L91 47"/>
+    <path d="M23 41 L23 87 L77 87 L77 24"/>
+    <path d="M77 24 L88 24 L88 40"/>
+  </g>
+  <path d="M50 73c-9-6.2-14.2-11.4-14.2-17.2 0-4.8 3.7-8.4 8.2-8.4 2.7 0 4.9 1.3 6 3.3 1.1-2 3.3-3.3 6-3.3 4.5 0 8.2 3.6 8.2 8.4C64.2 61.6 59 66.8 50 73z" fill="#D7191F"/>
+</svg><img class="brand__brush" src="/assets/brush-gomusin.png" alt="고무신" width="544" height="257"></span><span class="brand__post">모바일</span></a><p class="ft__desc">인천 부평본점 · 간석점 · 숭의점 3개 직영 매장.</p></div>
+    <div><h4>관리</h4><ul><li><a href="/admin/">시세 관리</a></li><li><a href="/price/">시세표 확인</a></li></ul></div>
+    <div><h4>바로가기</h4><ul><li><a href="/">홈</a></li><li><a href="/store/">매장</a></li></ul></div>
+  </div>
+</footer>
+
+<div class="bar">
+  <span class="stat">수정 <b id="dirty">0</b>건 · 저장 <b id="saved">—</b></span>
+  <span class="spacer"></span>
+  <button class="btn" id="btnSave">브라우저에 저장</button>
+  <button class="btn btn--g" id="btnCopy">JSON 복사</button>
+</div>
+
+<script>
+const RAW = {"models": [{"id": "flip8", "name": "갤럭시 Z 플립8", "cap": "256GB", "brand": "Samsung", "retail": 1683000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 500000, "add": 793000, "final": 390000}, {"carrier": "SKT", "kind": "기기변경", "sub": 500000, "add": 643000, "final": 540000}, {"carrier": "KT", "kind": "번호이동", "sub": 500000, "add": 713000, "final": 470000}, {"carrier": "KT", "kind": "기기변경", "sub": 500000, "add": 503000, "final": 680000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 500000, "add": 783000, "final": 400000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 500000, "add": 723000, "final": 460000}]}, {"id": "fold8", "name": "갤럭시 Z 폴드8", "cap": "256GB", "brand": "Samsung", "retail": 2278100, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 600000, "add": 648100, "final": 1030000}, {"carrier": "SKT", "kind": "기기변경", "sub": 600000, "add": 798100, "final": 880000}, {"carrier": "KT", "kind": "번호이동", "sub": 600000, "add": 848100, "final": 830000}, {"carrier": "KT", "kind": "기기변경", "sub": 600000, "add": 668100, "final": 1010000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 600000, "add": 838100, "final": 840000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 600000, "add": 838100, "final": 840000}]}, {"id": "fold8u", "name": "갤럭시 Z 폴드8 울트라", "cap": "256GB", "brand": "Samsung", "retail": 2577300, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 500000, "add": 797300, "final": 1280000}, {"carrier": "SKT", "kind": "기기변경", "sub": 500000, "add": 647300, "final": 1430000}, {"carrier": "KT", "kind": "번호이동", "sub": 500000, "add": 717300, "final": 1360000}, {"carrier": "KT", "kind": "기기변경", "sub": 500000, "add": 507300, "final": 1570000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 500000, "add": 787300, "final": 1290000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 500000, "add": 737300, "final": 1340000}]}, {"id": "s26", "name": "갤럭시 S26", "cap": "256GB", "brand": "Samsung", "retail": 1254000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 600000, "add": 654000, "final": 0}, {"carrier": "SKT", "kind": "기기변경", "sub": 600000, "add": 644000, "final": 10000}, {"carrier": "KT", "kind": "번호이동", "sub": 600000, "add": 654000, "final": 0}, {"carrier": "KT", "kind": "기기변경", "sub": 600000, "add": 654000, "final": 0}, {"carrier": "LG U+", "kind": "번호이동", "sub": 600000, "add": 654000, "final": 0}, {"carrier": "LG U+", "kind": "기기변경", "sub": 600000, "add": 654000, "final": 0}]}, {"id": "s26p", "name": "갤럭시 S26+", "cap": "256GB", "brand": "Samsung", "retail": 1452000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 600000, "add": 0, "final": 852000}, {"carrier": "SKT", "kind": "기기변경", "sub": 600000, "add": 0, "final": 852000}, {"carrier": "KT", "kind": "번호이동", "sub": 600000, "add": 692000, "final": 160000}, {"carrier": "KT", "kind": "기기변경", "sub": 600000, "add": 542000, "final": 310000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 600000, "add": 852000, "final": 0}, {"carrier": "LG U+", "kind": "기기변경", "sub": 600000, "add": 582000, "final": 270000}]}, {"id": "s26u", "name": "갤럭시 S26 울트라", "cap": "256GB", "brand": "Samsung", "retail": 1797400, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 600000, "add": 717400, "final": 480000}, {"carrier": "SKT", "kind": "기기변경", "sub": 600000, "add": 647400, "final": 550000}, {"carrier": "KT", "kind": "번호이동", "sub": 600000, "add": 697400, "final": 500000}, {"carrier": "KT", "kind": "기기변경", "sub": 600000, "add": 547400, "final": 650000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 600000, "add": 1007400, "final": 190000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 600000, "add": 677400, "final": 520000}]}, {"id": "s26fe", "name": "갤럭시 S26 FE", "cap": "256GB", "brand": "Samsung", "retail": 1045000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 500000, "add": 445000, "final": 100000}, {"carrier": "SKT", "kind": "기기변경", "sub": 500000, "add": 245000, "final": 300000}, {"carrier": "KT", "kind": "번호이동", "sub": 500000, "add": 345000, "final": 200000}, {"carrier": "KT", "kind": "기기변경", "sub": 500000, "add": 345000, "final": 200000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 500000, "add": 445000, "final": 100000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 500000, "add": 425000, "final": 120000}]}, {"id": "s25", "name": "갤럭시 S25", "cap": "256GB", "brand": "Samsung", "retail": 1155000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 500000, "add": 435000, "final": 220000}, {"carrier": "SKT", "kind": "기기변경", "sub": 500000, "add": 385000, "final": 270000}, {"carrier": "KT", "kind": "번호이동", "sub": 600000, "add": 555000, "final": 0}, {"carrier": "KT", "kind": "기기변경", "sub": 600000, "add": 555000, "final": 0}, {"carrier": "LG U+", "kind": "번호이동", "sub": 500000, "add": 485000, "final": 170000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 500000, "add": 655000, "final": 0}]}, {"id": "s25e", "name": "갤럭시 S25 엣지", "cap": "256GB", "brand": "Samsung", "retail": 1254000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 580000, "add": 484000, "final": 190000}, {"carrier": "SKT", "kind": "기기변경", "sub": 580000, "add": 674000, "final": 0}, {"carrier": "KT", "kind": "번호이동", "sub": 600000, "add": 0, "final": 654000}, {"carrier": "KT", "kind": "기기변경", "sub": 600000, "add": 0, "final": 654000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 600000, "add": 654000, "final": 0}, {"carrier": "LG U+", "kind": "기기변경", "sub": 600000, "add": 654000, "final": 0}]}, {"id": "duo", "name": "아이폰 듀오", "cap": "256GB", "brand": "Apple", "retail": 3300000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 450000, "add": 0, "final": 2850000}, {"carrier": "SKT", "kind": "기기변경", "sub": 450000, "add": 0, "final": 2850000}, {"carrier": "KT", "kind": "번호이동", "sub": 450000, "add": 0, "final": 2850000}, {"carrier": "KT", "kind": "기기변경", "sub": 450000, "add": 0, "final": 2850000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 450000, "add": 420000, "final": 2430000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 450000, "add": 360000, "final": 2490000}]}, {"id": "ip18p", "name": "아이폰 18 프로", "cap": "256GB", "brand": "Apple", "retail": 1991000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 450000, "add": 601000, "final": 940000}, {"carrier": "SKT", "kind": "기기변경", "sub": 450000, "add": 451000, "final": 1090000}, {"carrier": "KT", "kind": "번호이동", "sub": 450000, "add": 771000, "final": 770000}, {"carrier": "KT", "kind": "기기변경", "sub": 450000, "add": 531000, "final": 1010000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 450000, "add": 891000, "final": 650000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 450000, "add": 591000, "final": 950000}]}, {"id": "ip18pm", "name": "아이폰 18 프로맥스", "cap": "256GB", "brand": "Apple", "retail": 2200000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 220000, "add": 160000, "final": 1820000}, {"carrier": "SKT", "kind": "기기변경", "sub": 220000, "add": 110000, "final": 1870000}, {"carrier": "KT", "kind": "번호이동", "sub": 201000, "add": 809000, "final": 1190000}, {"carrier": "KT", "kind": "기기변경", "sub": 201000, "add": 569000, "final": 1430000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 186000, "add": 924000, "final": 1090000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 186000, "add": 624000, "final": 1390000}]}, {"id": "ip17", "name": "아이폰 17", "cap": "256GB", "brand": "Apple", "retail": 1287000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 450000, "add": 387000, "final": 450000}, {"carrier": "SKT", "kind": "기기변경", "sub": 450000, "add": 437000, "final": 400000}, {"carrier": "KT", "kind": "번호이동", "sub": 450000, "add": 0, "final": 837000}, {"carrier": "KT", "kind": "기기변경", "sub": 450000, "add": 0, "final": 837000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 450000, "add": 657000, "final": 180000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 450000, "add": 417000, "final": 420000}]}, {"id": "air", "name": "아이폰 에어", "cap": "256GB", "brand": "Apple", "retail": 1584000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 650000, "add": 934000, "final": 0}, {"carrier": "SKT", "kind": "기기변경", "sub": 650000, "add": 934000, "final": 0}, {"carrier": "KT", "kind": "번호이동", "sub": 700000, "add": 564000, "final": 320000}, {"carrier": "KT", "kind": "기기변경", "sub": 700000, "add": 564000, "final": 320000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 450000, "add": 0, "final": 1134000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 450000, "add": 0, "final": 1134000}]}, {"id": "ip17p", "name": "아이폰 17 프로", "cap": "256GB", "brand": "Apple", "retail": 1782000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 450000, "add": 0, "final": 1332000}, {"carrier": "SKT", "kind": "기기변경", "sub": 450000, "add": 0, "final": 1332000}, {"carrier": "KT", "kind": "번호이동", "sub": 450000, "add": 532000, "final": 800000}, {"carrier": "KT", "kind": "기기변경", "sub": 450000, "add": 532000, "final": 800000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 450000, "add": 652000, "final": 680000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 450000, "add": 412000, "final": 920000}]}, {"id": "ip17pm", "name": "아이폰 17 프로맥스", "cap": "256GB", "brand": "Apple", "retail": 1980000, "cells": [{"carrier": "SKT", "kind": "번호이동", "sub": 220000, "add": 0, "final": 1760000}, {"carrier": "SKT", "kind": "기기변경", "sub": 220000, "add": 0, "final": 1760000}, {"carrier": "KT", "kind": "번호이동", "sub": 201000, "add": 569000, "final": 1210000}, {"carrier": "KT", "kind": "기기변경", "sub": 201000, "add": 569000, "final": 1210000}, {"carrier": "LG U+", "kind": "번호이동", "sub": 186000, "add": 654000, "final": 1140000}, {"carrier": "LG U+", "kind": "기기변경", "sub": 186000, "add": 394000, "final": 1400000}]}], "updated": ""};
+const KEY = 'gomusin-price-v1';
+let state = JSON.parse(JSON.stringify(RAW));
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (saved && saved.models) state = saved;
+} catch (e) {}
+
+const tbody = document.querySelector('#tbl tbody');
+const out = document.getElementById('out');
+const dirtyEl = document.getElementById('dirty');
+const savedEl = document.getElementById('saved');
+let dirty = 0;
+
+function won(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+function render() {
+  tbody.innerHTML = '';
+  state.models.forEach((m, mi) => {
+    const tr = document.createElement('tr');
+    const cells = ['SKT', 'KT', 'LG U+'].flatMap(c => ['번호이동', '기기변경'].map(k => {
+      const c2 = m.cells.find(x => x.carrier === c && x.kind === k);
+      return c2 ? { c, k, c2 } : null;
+    })).filter(Boolean);
+    tr.innerHTML =
+      `<td><span class="nm">${m.name}<small>${m.cap || ''} · ${m.brand || ''}</small></span></td>
+       <td class="retail">${won(m.retail)}</td>` +
+      cells.map(({ c2, c, k }) => {
+        const man = Math.max(0, Math.round(c2.final / 10000));
+        return `<td><div class="cell${c2.final === 0 ? ' zero' : ''}">
+          <label>${c}</label>
+          <div class="fin"><input type="number" min="0" step="1" value="${man}"
+            data-mi="${mi}" data-c="${c}" data-k="${k}"><span>만</span></div>
+          <span class="add">매장지원 <b>${won(c2.add)}</b></span>
+        </div></td>`;
+      }).join('');
+    tbody.appendChild(tr);
+  });
+  document.getElementById('cnt').textContent = `${state.models.length}개 모델 · ${state.models.reduce((a, m) => a + m.cells.length, 0)}개 조건`;
+  sync();
+}
+
+function sync() {
+  out.value = JSON.stringify({
+    updated: new Date().toISOString().slice(0, 10),
+    models: state.models.map(m => ({
+      id: m.id, name: m.name, cap: m.cap, brand: m.brand, retail: m.retail,
+      prices: m.cells.map(c => ({
+        carrier: c.carrier, kind: c.kind,
+        final: Math.max(0, Math.round(c.final)),
+        sub: c.sub,
+        add: Math.max(0, m.retail - c.sub - Math.max(0, Math.round(c.final)))
+      }))
+    }))
+  }, null, 2);
+  dirtyEl.textContent = dirty;
+}
+
+tbody.addEventListener('input', e => {
+  const inp = e.target.closest('input');
+  if (!inp) return;
+  const mi = +inp.dataset.mi, c = inp.dataset.c, k = inp.dataset.k;
+  const m = state.models[mi];
+  const cell = m.cells.find(x => x.carrier === c && x.kind === k);
+  if (!cell) return;
+  const man = Math.max(0, parseInt(inp.value || '0', 10) || 0);
+  cell.final = man * 10000;
+  cell.add = Math.max(0, m.retail - cell.sub - cell.final);
+  inp.closest('.cell').classList.toggle('zero', cell.final === 0);
+  inp.closest('.cell').querySelector('.add b').textContent = won(cell.add);
+  dirty++;
+  sync();
+});
+
+document.getElementById('btnSave').onclick = () => {
+  localStorage.setItem(KEY, JSON.stringify(state));
+  savedEl.textContent = new Date().toLocaleTimeString('ko-KR');
+  alert('이 브라우저에 저장했습니다.\nJSON 내려받기로 파일을 받아 홈페이지에 반영하세요.');
+};
+document.getElementById('btnReload').onclick = () => {
+  if (dirty && !confirm('수정한 내용을 버리고 원래 시세로 돌아갈까요?')) return;
+  state = JSON.parse(JSON.stringify(RAW));
+  dirty = 0; render();
+};
+document.getElementById('btnExport').onclick = () => {
+  const blob = new Blob([out.value], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'price-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById('btnCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(out.value); alert('JSON 을 복사했습니다.'); }
+  catch (e) { out.select(); document.execCommand('copy'); }
+};
+
+render();
+</script>
+</body>
+</html>
